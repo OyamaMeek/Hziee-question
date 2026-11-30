@@ -30,6 +30,6 @@
   - `思想道德与法治/思想道德与法治期末备考知识汇总-iPad-4x3.pdf`
   - `docs/CHANGELOG.md`
 
-- **Git 提交**：待提交。
+- **Git 提交**：`03f1971 docs: export iPad study guide PDF`
 
 ---
