@@ -70,3 +70,22 @@
 - **Git 提交**：`7aeef6e docs: pair each exercise page with its answers`
 
 ---
+
+## [2026-12-01 19:02] 整理 Python 期末复习重点与 iPad 横版 PDF
+
+- **需求/问题描述**
+  > 根据 Python 题库整理优先复习的知识点，制作 4∶3 iPad 版 PDF。
+
+- **实际实现的功能与改动**
+  - 根据三份 Word 题库整理复习顺序、专题规则、原题定位和勘误，收录五组程序填空、七段代码示例及十道自测，答案紧接自测页。
+  - 验证 12 页均为 1024 × 768 pt，检查中文文本提取、字体嵌入、文字边界、30 个书签和 23 处内部链接，并执行七段 Python 示例及其边界用例。
+
+- **涉及文件**
+  - `Python/Python期末复习重点.md`
+  - `Python/Python期末复习重点-iPad-4x3.pdf`
+  - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`
+  - `docs/CHANGELOG.md`
+
+- **Git 提交**：待提交。
+
+---
