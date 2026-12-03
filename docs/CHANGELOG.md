@@ -103,6 +103,6 @@
   - `线性代数/线代期中.md`
   - `docs/CHANGELOG.md`
 
-- **Git 提交**：待提交。
+- **Git 提交**：`d9dfee5 docs: transcribe linear algebra midterm`
 
 ---
