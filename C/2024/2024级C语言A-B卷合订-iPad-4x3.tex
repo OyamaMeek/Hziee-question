@@ -1,0 +1,2430 @@
+% 使用 XeLaTeX 或 Tectonic 编译。正文由同目录 Markdown 转换。
+\documentclass[UTF8,fontset=fandol]{ctexart}
+\usepackage{amsmath}
+\usepackage[paperwidth=1024bp,paperheight=768bp,left=74bp,right=74bp,top=53bp,bottom=42bp]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{fancyvrb}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{162B39}
+\definecolor{muted}{HTML}{536472}
+\definecolor{question}{HTML}{214E71}
+\definecolor{solution}{HTML}{25604E}
+\definecolor{paper}{HTML}{F9FAF7}
+\definecolor{rule}{HTML}{C9D4D8}
+\definecolor{code}{HTML}{203D50}
+\colorlet{accent}{question}
+\pagecolor{paper}
+\color{ink}
+\pagestyle{empty}
+\setlength{\parindent}{0bp}
+\setlength{\parskip}{11bp}
+\setlength{\emergencystretch}{30bp}
+\setCJKmainfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+\setCJKmonofont{FandolHei-Regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf]{lmsans10-regular.otf}
+\setmonofont{lmmono10-regular.otf}
+\renewcommand{\familydefault}{\sfdefault}
+\hypersetup{
+  pdftitle={2024 级 C 语言程序设计 2 · A、B 卷合订},
+  pdfsubject={原题与引导式解析},
+  pdfdisplaydoctitle=true,
+  pdfstartview=Fit,
+  bookmarksopen=true
+}
+
+\newcommand{\ExamCodeFont}{\fontsize{15bp}{18bp}\selectfont}
+\DefineVerbatimEnvironment{ExamCode}{Verbatim}{
+  fontsize=\ExamCodeFont,
+  xleftmargin=16bp,
+  frame=leftline,
+  framesep=10bp,
+  framerule=1bp,
+  rulecolor=\color{rule},
+  formatcom=\color{code},
+  tabsize=4,
+  samepage=true
+}
+\newcommand{\ExamOption}[2]{\par\noindent
+  \makebox[32bp][l]{\textcolor{accent}{\bfseries #1.}}#2\par}
+\newcommand{\ExamLead}[1]{\textcolor{accent}{\bfseries #1}\hspace{12bp}}
+\newcommand{\ExamGrid}{%
+  \par\noindent{\fontsize{13bp}{19bp}\selectfont\textcolor{muted}{作答区}}\par
+  \vspace{20bp}{\color{rule}\hrule height .5bp}
+  \vspace{28bp}{\color{rule}\hrule height .5bp}
+  \vspace{28bp}{\color{rule}\hrule height .5bp}\vspace{16bp}%
+}
+\newcommand{\ExamPage}[8]{%
+  \colorlet{accent}{#1}\hypertarget{#2}{}%
+  {\fontsize{14bp}{19bp}\selectfont\color{muted}
+   2024 级 · C 语言程序设计 2\hfill #3\par}
+  \vspace{9bp}{\color{accent}\hrule height 1.25bp}
+  \vspace{12bp}
+  {\fontsize{35bp}{48bp}\selectfont\bfseries
+   \textcolor{accent}{#4}\hspace{23bp}#5\par}
+  \vspace{5bp}
+  #6%
+  \def\ExamNextTarget{#7}\def\ExamNextLabel{#8}%
+}
+\newsavebox{\ExamContentBox}
+\newlength{\ExamParagraphSkip}
+\newenvironment{ExamContent}{%
+  \setlength{\ExamParagraphSkip}{\parskip}%
+  \begin{lrbox}{\ExamContentBox}\begin{minipage}{\linewidth}%
+  \setlength{\parskip}{\ExamParagraphSkip}%
+}{%
+  \end{minipage}\end{lrbox}%
+  \noindent
+  \ifdim\dimexpr\ht\ExamContentBox+\dp\ExamContentBox\relax>510bp
+    \typeout{Exam page \thepage\space fitted from \the\dimexpr\ht\ExamContentBox+\dp\ExamContentBox\relax}%
+    \resizebox*{!}{510bp}{\usebox{\ExamContentBox}}%
+  \else
+    \usebox{\ExamContentBox}%
+  \fi\par
+}
+\newcommand{\ExamFooter}[1]{%
+  \par\vfill #1%
+  {\color{rule}\hrule height .65bp}
+  \vspace{6bp}
+  {\fontsize{14bp}{19bp}\selectfont
+    \hyperlink{\ExamNextTarget}{\textcolor{accent}{\ExamNextLabel}}%
+    \hfill\textcolor{muted}{\thepage\ / 152}\par}
+}
+\newcommand{\ExamRoomy}{\linespread{1}\fontsize{21bp}{31bp}\selectfont}
+\newcommand{\ExamRegular}{\linespread{1}\fontsize{19bp}{27bp}\selectfont}
+\newcommand{\ExamCompact}{\linespread{1}\fontsize{17bp}{23bp}\selectfont\setlength{\parskip}{7bp}}
+\newcommand{\ExamDense}{%
+  \linespread{1}\fontsize{16bp}{20bp}\selectfont\setlength{\parskip}{5bp}%
+  \renewcommand{\ExamCodeFont}{\fontsize{14bp}{16bp}\selectfont}%
+}
+\newenvironment{ExamLeft}{%
+  \par\noindent\begin{minipage}[t]{.48\linewidth}\vspace{0pt}%
+}{\end{minipage}\hfill\ignorespaces}
+\newenvironment{ExamRight}{%
+  \begin{minipage}[t]{.49\linewidth}\vspace{0pt}\raggedright\setlength{\parskip}{7bp}%
+}{\end{minipage}\par}
+
+\begin{document}
+
+\pdfbookmark[0]{A 卷}{book-A}
+\pdfbookmark[1]{判断题}{book-A-0}
+\pdfbookmark[2]{A01 · 原第 1 题}{book-A01}
+\begingroup
+\ExamPage{question}{A01-q}{A 卷 \enspace / \enspace 判断题（A 对，B 错） · 原第 1 题}{A01}{题目}{\ExamRoomy}{A01-a}{翻到解析}
+\begin{ExamContent}
+语句 \texttt{return(a,b);} 则函数可以返回两个值。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A01-a}{A 卷 \enspace / \enspace 判断题 · 原第 1 题}{A01}{引导式解析}{\ExamRoomy}{A01-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}括号内的逗号连接了两个返回值，还是构成了一个表达式？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}逗号表达式先求 \texttt{a}，再求 \texttt{b}，整个表达式的值是 \texttt{b}。例如 \texttt{return (3, 8);} 只返回 8。若要带出两个结果，可以返回一个结构体，或通过指针参数写回多个对象。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}B，错。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A02 · 原第 2 题}{book-A02}
+\begingroup
+\ExamPage{question}{A02-q}{A 卷 \enspace / \enspace 判断题（A 对，B 错） · 原第 2 题}{A02}{题目}{\ExamRoomy}{A02-a}{翻到解析}
+\begin{ExamContent}
+如果想使一个数组中全部元素的值为 1，可以写成 \texttt{int a[10]=\{1*10\};}。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A02-a}{A 卷 \enspace / \enspace 判断题 · 原第 2 题}{A02}{引导式解析}{\ExamRoomy}{A02-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}花括号里有几个初始值？\texttt{1*10} 会得到什么？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}乘法表达式只产生一个值 10，因此 \texttt{a[0]} 是 10，其余 9 个元素按部分初始化规则补 0。可以显式写十个 1，也可以定义数组后循环给每个元素赋值。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}B，错。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A03 · 原第 3 题}{book-A03}
+\begingroup
+\ExamPage{question}{A03-q}{A 卷 \enspace / \enspace 判断题（A 对，B 错） · 原第 3 题}{A03}{题目}{\ExamRoomy}{A03-a}{翻到解析}
+\begin{ExamContent}
+构成数组的各个元素的数据类型一定要相同。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A03-a}{A 卷 \enspace / \enspace 判断题 · 原第 3 题}{A03}{引导式解析}{\ExamRoomy}{A03-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}\texttt{int a[3]} 中，下标变化会改变元素类型吗？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}定义数组时确定元素类型。\texttt{a[0]}、\texttt{a[1]}、\texttt{a[2]} 都是 \texttt{int}。结构体数组同理，每个元素都是同一种结构体，元素内部的各个成员可以有不同类型。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A，对。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A04 · 原第 4 题}{book-A04}
+\begingroup
+\ExamPage{question}{A04-q}{A 卷 \enspace / \enspace 判断题（A 对，B 错） · 原第 4 题}{A04}{题目}{\ExamRoomy}{A04-a}{翻到解析}
+\begin{ExamContent}
+系统判断字符串结束的标志是 \texttt{\textquotesingle{}\textbackslash{}n\textquotesingle{}}。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A04-a}{A 卷 \enspace / \enspace 判断题 · 原第 4 题}{A04}{引导式解析}{\ExamRoomy}{A04-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}当一段文本含有换行时，换行后还能有正文吗？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{\textquotesingle{}\textbackslash{}n\textquotesingle{}} 是换行符，可以出现在字符串中间。C 字符串以值为 0 的 \texttt{\textquotesingle{}\textbackslash{}0\textquotesingle{}} 终止。例如 \texttt{\textquotedbl{}a\textbackslash{}nb\textquotedbl{}} 含三个字符，随后才是终止符。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}B，错。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A05 · 原第 5 题}{book-A05}
+\begingroup
+\ExamPage{question}{A05-q}{A 卷 \enspace / \enspace 判断题（A 对，B 错） · 原第 5 题}{A05}{题目}{\ExamRoomy}{A05-a}{翻到解析}
+\begin{ExamContent}
+在程序中定义了一个结构体类型，将为此类型分配存储空间。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A05-a}{A 卷 \enspace / \enspace 判断题 · 原第 5 题}{A05}{引导式解析}{\ExamRoomy}{A05-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}\texttt{struct S \{ int x; \};} 中有没有一个能存放 \texttt{x} 的对象？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}这条定义描述了结构体类型及其成员布局。\texttt{struct S s;} 才定义对象 \texttt{s}，可用 \texttt{s.x} 访问其中的成员。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}B，错。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A06 · 原第 6 题}{book-A06}
+\begingroup
+\ExamPage{question}{A06-q}{A 卷 \enspace / \enspace 判断题（A 对，B 错） · 原第 6 题}{A06}{题目}{\ExamRoomy}{A06-a}{翻到解析}
+\begin{ExamContent}
+若有说明 \texttt{int a[][3]=\{1,2,3,4,5,6,7\};}，则数组 \texttt{a} 第一维大小是 3。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A06-a}{A 卷 \enspace / \enspace 判断题 · 原第 6 题}{A06}{引导式解析}{\ExamRoomy}{A06-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}固定每行 3 个位置后，7 个初始化值需要几行？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}第一、二行各取三个值，第三行先放 7，再补两个 0。省略的第一维由初始化器推导为 3，数组内容等同于 \texttt{\{\{1,2,3\},\{4,5,6\},\{7,0,0\}\}}。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A，对。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A07 · 原第 7 题}{book-A07}
+\begingroup
+\ExamPage{question}{A07-q}{A 卷 \enspace / \enspace 判断题（A 对，B 错） · 原第 7 题}{A07}{题目}{\ExamRoomy}{A07-a}{翻到解析}
+\begin{ExamContent}
+数学表达式 \texttt{1\textless{}x\textless{}6} 的 C 表达式也是 \texttt{1\textless{}x\textless{}6}。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A07-a}{A 卷 \enspace / \enspace 判断题 · 原第 7 题}{A07}{引导式解析}{\ExamRoomy}{A07-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}在 C 中，\texttt{1\textless{}x} 会给下一次比较提供什么值？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{1\textless{}x\textless{}6} 按 \texttt{(1\textless{}x)\textless{}6} 分组。第一次比较得到 0 或 1，两者都小于 6。例如 \texttt{x=8} 时，该式依然为真。两个不等式应各自比较，再用 \texttt{\&\&} 连接。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}B，错。正确写法是 \texttt{1 \textless{} x \&\& x \textless{} 6}。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A08 · 原第 8 题}{book-A08}
+\begingroup
+\ExamPage{question}{A08-q}{A 卷 \enspace / \enspace 判断题（A 对，B 错） · 原第 8 题}{A08}{题目}{\ExamRoomy}{A08-a}{翻到解析}
+\begin{ExamContent}
+C 语言中的宏定义允许嵌套定义，也允许带参数。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A08-a}{A 卷 \enspace / \enspace 判断题 · 原第 8 题}{A08}{引导式解析}{\ExamRoomy}{A08-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}一个宏的替换文本可以引用另一宏吗？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}例如分别定义 \texttt{\#define INC(x) ((x)+1)} 和 \texttt{\#define TWICE(x) (INC(x)+INC(x))}，展开 \texttt{TWICE(3)} 时还会展开 \texttt{INC}。这是宏替换文本中的嵌套引用，也是带参数的宏。展开宏不能生成一条新的预处理指令再执行。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A，对，按教材中“嵌套引用并展开”的含义判定。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A09 · 原第 9 题}{book-A09}
+\begingroup
+\ExamPage{question}{A09-q}{A 卷 \enspace / \enspace 判断题（A 对，B 错） · 原第 9 题}{A09}{题目}{\ExamRoomy}{A09-a}{翻到解析}
+\begin{ExamContent}
+对于一维数组，例如 \texttt{int arr[3];}，则 \texttt{arr[3]} 表示数组的第 3 个元素。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A09-a}{A 卷 \enspace / \enspace 判断题 · 原第 9 题}{A09}{引导式解析}{\ExamRoomy}{A09-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}数组下标从哪个数字开始？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}三项的下标依次是 0、1、2。第 3 个元素写成 \texttt{arr[2]}。\texttt{arr + 3} 可作为尾后指针，读取 \texttt{arr[3]} 会越界。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}B，错。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A10 · 原第 10 题}{book-A10}
+\begingroup
+\ExamPage{question}{A10-q}{A 卷 \enspace / \enspace 判断题（A 对，B 错） · 原第 10 题}{A10}{题目}{\ExamRoomy}{A10-a}{翻到解析}
+\begin{ExamContent}
+对于定义 \texttt{int a[200], *p; p=\&a[0];}，下面的语句 \texttt{p=a+1} 是合法的，但语句 \texttt{a=a+1} 是非法的。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A10-a}{A 卷 \enspace / \enspace 判断题 · 原第 10 题}{A10}{引导式解析}{\ExamRoomy}{A10-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}两个赋值的左边分别是什么？右边 \texttt{a+1} 指向哪里？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}右边的 \texttt{a} 转换为首元素指针，\texttt{a+1} 指向 \texttt{a[1]}，可赋给指针变量 \texttt{p}。数组本身不能作为赋值目标。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A，对。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[1]{单选题}{book-A-1}
+\pdfbookmark[2]{A11 · 原第 1 题}{book-A11}
+\begingroup
+\ExamPage{question}{A11-q}{A 卷 \enspace / \enspace 单选题 · 原第 1 题}{A11}{题目}{\ExamRoomy}{A11-a}{翻到解析}
+\begin{ExamContent}
+C 语言程序中，当调用函数时（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{实参和形参各占一个独立的存储单元。}
+\ExamOption{B}{实参和形参共用一个存储单元。}
+\ExamOption{C}{可以由用户指定是否共用存储单元。}
+\ExamOption{D}{由系统自动指定是否共用存储单元。}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A11-a}{A 卷 \enspace / \enspace 单选题 · 原第 1 题}{A11}{引导式解析}{\ExamRoomy}{A11-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}把变量 \texttt{x} 传给 \texttt{void f(int n)}，函数给 \texttt{n} 赋值后，\texttt{x} 会变吗？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}C 按值传递。形参 \texttt{n} 用实参表达式的值初始化，修改 \texttt{n} 不影响 \texttt{x}。即使传 \texttt{\&x}，形参收到的也是地址值的副本，只是可以通过这个副本访问 \texttt{x}。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A。按题意，变量实参与形参是独立对象。常量或表达式作实参时，无须存在专门的实参变量。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A12 · 原第 2 题}{book-A12}
+\begingroup
+\ExamPage{question}{A12-q}{A 卷 \enspace / \enspace 单选题 · 原第 2 题}{A12}{题目}{\ExamRoomy}{A12-a}{翻到解析}
+\begin{ExamContent}
+当调用函数时，实参是一个数组名，则向函数传送的是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{数组的长度}
+\ExamOption{B}{数组的首地址}
+\ExamOption{C}{数组每一个元素的地址}
+\ExamOption{D}{数组每个元素中的值}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A12-a}{A 卷 \enspace / \enspace 单选题 · 原第 2 题}{A12}{引导式解析}{\ExamRoomy}{A12-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}看到 \texttt{f(a)}，该调用传入了几项参数？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}数组名作为实参时转换为指向首元素的指针。若 \texttt{a} 是一维 \texttt{int} 数组，传入值等于 \texttt{\&a[0]}。函数无法只靠这个指针得知元素总数，通常另传长度。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}B。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A13 · 原第 3 题}{book-A13}
+\begingroup
+\ExamPage{question}{A13-q}{A 卷 \enspace / \enspace 单选题 · 原第 3 题}{A13}{题目}{\ExamRoomy}{A13-a}{翻到解析}
+\begin{ExamContent}
+设有定义语句 \texttt{int m[]=\{2,4,6,8\},*k=m;}，以下选项中表达式的值为 6 的是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{\texttt{*(k+2)}}
+\ExamOption{B}{\texttt{k+2}}
+\ExamOption{C}{\texttt{*k+2}}
+\ExamOption{D}{\texttt{*k+=2}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A13-a}{A 卷 \enspace / \enspace 单选题 · 原第 3 题}{A13}{引导式解析}{\ExamRoomy}{A13-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}先移动指针再取值，和先取值再加 2，有什么区别？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{k+2} 指向 \texttt{m[2]}，解引用后得到 6。\texttt{*k+2} 是 \texttt{2+2}，\texttt{*k+=2} 则把 \texttt{m[0]} 改成 4，并得到 4。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A14 · 原第 4 题}{book-A14}
+\begingroup
+\ExamPage{question}{A14-q}{A 卷 \enspace / \enspace 单选题 · 原第 4 题}{A14}{题目}{\ExamRoomy}{A14-a}{翻到解析}
+\begin{ExamContent}
+若有定义 \texttt{char s[8]=\textquotedbl{}book\textquotedbl{},*p=s;}，则不能代表字符 \texttt{k} 的表达式是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{\texttt{p+3}}
+\ExamOption{B}{\texttt{s[3]}}
+\ExamOption{C}{\texttt{p[3]}}
+\ExamOption{D}{\texttt{*(p+3)}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A14-a}{A 卷 \enspace / \enspace 单选题 · 原第 4 题}{A14}{引导式解析}{\ExamRoomy}{A14-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}把 \texttt{book} 标上从 0 开始的下标，\texttt{k} 在哪里？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{k} 在下标 3。\texttt{s[3]}、\texttt{p[3]}、\texttt{*(p+3)} 都取该位置的字符。\texttt{p+3} 的结果是该字符的地址，类型为 \texttt{char *}。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A15 · 原第 5 题}{book-A15}
+\begingroup
+\ExamPage{question}{A15-q}{A 卷 \enspace / \enspace 单选题 · 原第 5 题}{A15}{题目}{\ExamRoomy}{A15-a}{翻到解析}
+\begin{ExamContent}
+若有定义 \texttt{char st[30]=\textquotedbl{}IloveChina\textbackslash{}0\textbackslash{}t\textbackslash{}\textbackslash{}\textquotedbl{};}，则 \texttt{st} 中所存放字符串的长度和数组 \texttt{st} 的长度分别是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{30 和 30}
+\ExamOption{B}{13 和 30}
+\ExamOption{C}{10 和 11}
+\ExamOption{D}{10 和 30}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A15-a}{A 卷 \enspace / \enspace 单选题 · 原第 5 题}{A15}{引导式解析}{\ExamRoomy}{A15-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}先在字面量中找到第一个 \texttt{\textquotesingle{}\textbackslash{}0\textquotesingle{}}，再单独读方括号里的容量。
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{IloveChina} 有 10 个字符。\texttt{strlen(st)} 到显式的 \texttt{\textbackslash{}0} 停止，后面的制表和反斜杠仍可存在于数组中。\texttt{char st[30]} 明确规定了 30 个元素。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}D。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A16 · 原第 6 题}{book-A16}
+\begingroup
+\ExamPage{question}{A16-q}{A 卷 \enspace / \enspace 单选题 · 原第 6 题}{A16}{题目}{\ExamRegular}{A16-a}{翻到解析}
+\begin{ExamContent}
+以下程序段的运行结果是（\allowbreak\hspace{.65em}）。
+
+\begin{ExamCode}
+char str[3][2]={ 'a', 'b', 'c', 'd', 'e', 'f'};
+str[2][0] = '\0';
+printf("%s", str[0]);
+\end{ExamCode}
+
+\ExamOption{A}{\texttt{abcd}}
+\ExamOption{B}{\texttt{ab}}
+\ExamOption{C}{\texttt{abcd0}}
+\ExamOption{D}{\texttt{abcd0f}}
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A16-a}{A 卷 \enspace / \enspace 单选题 · 原第 6 题}{A16}{引导式解析}{\ExamRoomy}{A16-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}写出三行的内存内容，再检查传给 \texttt{\%s} 的那一行有没有终止符。
+
+\ExamLead{推导}\allowbreak\hspace{.65em}三行依次是 \texttt{\{\textquotesingle{}a\textquotesingle{},\textquotesingle{}b\textquotesingle{}\}}、\texttt{\{\textquotesingle{}c\textquotesingle{},\textquotesingle{}d\textquotesingle{}\}}、\texttt{\{\textquotesingle{}\textbackslash{}0\textquotesingle{},\textquotesingle{}f\textquotesingle{}\}}。按命题的连续字节扫描思路会读出 \texttt{abcd}，第一个 0 字节终止输出。\texttt{str[0]} 指向的两字符子数组本身没有终止符，将它交给 \texttt{\%s} 没有标准保证。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}原卷预期 A。安全地打印首行可以用 \texttt{printf(\textquotedbl{}\%.2s\textquotedbl{}, str[0]);}，输出 \texttt{ab}。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A17 · 原第 7 题}{book-A17}
+\begingroup
+\ExamPage{question}{A17-q}{A 卷 \enspace / \enspace 单选题 · 原第 7 题}{A17}{题目}{\ExamRoomy}{A17-a}{翻到解析}
+\begin{ExamContent}
+判断字符串 \texttt{s1} 与 \texttt{s2} 是否相等，应当使用的语句是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{\texttt{if(s1==s2)}}
+\ExamOption{B}{\texttt{if(s1=s2)}}
+\ExamOption{C}{\texttt{if(s1[]==s2[])}}
+\ExamOption{D}{\texttt{if(strcmp(s1,s2)==0)}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A17-a}{A 卷 \enspace / \enspace 单选题 · 原第 7 题}{A17}{引导式解析}{\ExamRoomy}{A17-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}两块不同内存里都存了 \texttt{\textquotedbl{}C\textquotedbl{}}，它们的首地址和字符串内容各是什么关系？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}比较地址不能判断两串字符的内容。\texttt{=} 是赋值，空下标不可用于取元素。\texttt{strcmp} 按字符比较两个以 \texttt{\textquotesingle{}\textbackslash{}0\textquotesingle{}} 结尾的字符串，内容相同返回 0。使用时包含 \texttt{\textless{}string.h\textgreater{}}。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}D。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A18 · 原第 8 题}{book-A18}
+\begingroup
+\ExamPage{question}{A18-q}{A 卷 \enspace / \enspace 单选题 · 原第 8 题}{A18}{题目}{\ExamRoomy}{A18-a}{翻到解析}
+\begin{ExamContent}
+以只读方式打开一个已有的文本文件 \texttt{test.txt}，已有文件指针声明 \texttt{FILE *fp}，正确调用 \texttt{fopen} 的方法是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{\texttt{fp=fopen(\textquotedbl{}test.txt\textquotedbl{},\textquotedbl{}a\textquotedbl{});}}
+\ExamOption{B}{\texttt{fp=fopen(\textquotedbl{}test.txt\textquotedbl{},\textquotedbl{}r\textquotedbl{});}}
+\ExamOption{C}{\texttt{fp=fopen(\textquotedbl{}test.txt\textquotedbl{},\textquotedbl{}rb\textquotedbl{});}}
+\ExamOption{D}{\texttt{fp=fopen(\textquotedbl{}text.txt\textquotedbl{},\textquotedbl{}w\textquotedbl{});}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A18-a}{A 卷 \enspace / \enspace 单选题 · 原第 8 题}{A18}{引导式解析}{\ExamRoomy}{A18-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}题目指定了什么读写权限和流模式？文件名要逐字核对。
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{\textquotedbl{}r\textquotedbl{}} 打开已有文件供文本读取，\texttt{\textquotedbl{}rb\textquotedbl{}} 选择二进制读取，\texttt{\textquotedbl{}a\textquotedbl{}} 用于追加，\texttt{\textquotedbl{}w\textquotedbl{}} 用于写入且可截断已有文件。调用后应检查是否返回 \texttt{NULL}。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}B。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A19 · 原第 9 题}{book-A19}
+\begingroup
+\ExamPage{question}{A19-q}{A 卷 \enspace / \enspace 单选题 · 原第 9 题}{A19}{题目}{\ExamRegular}{A19-a}{翻到解析}
+\begin{ExamContent}
+若有以下定义语句，则对结构变量 \texttt{stu} 成员的引用错误的是（\allowbreak\hspace{.65em}）。
+
+\begin{ExamCode}
+struct date { int y,m,d; };
+struct student {
+    int num;
+    char name[9];
+    struct date bir;
+} stu, *p=&stu;
+\end{ExamCode}
+
+\ExamOption{A}{\texttt{p-\textgreater{}bir-\textgreater{}y}}
+\ExamOption{B}{\texttt{p-\textgreater{}bir.y}}
+\ExamOption{C}{\texttt{stu.bir.y}}
+\ExamOption{D}{\texttt{stu.name}}
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A19-a}{A 卷 \enspace / \enspace 单选题 · 原第 9 题}{A19}{引导式解析}{\ExamRoomy}{A19-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}每次取成员前，看运算符左侧是指针还是结构体。
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{p} 是指针，因此先用 \texttt{p-\textgreater{}bir}。\texttt{bir} 的类型是 \texttt{struct date}，再访问年份时用 \texttt{.y}。从结构体对象 \texttt{stu} 直接开始时用点运算符。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A。第二个 \texttt{-\textgreater{}} 应写成 \texttt{.}。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A20 · 原第 10 题}{book-A20}
+\begingroup
+\ExamPage{question}{A20-q}{A 卷 \enspace / \enspace 单选题 · 原第 10 题}{A20}{题目}{\ExamRoomy}{A20-a}{翻到解析}
+\begin{ExamContent}
+有一个函数调用 \texttt{f((1,2), 3*4)}，则此次调用的是下面哪个函数 \texttt{f}（\allowbreak\hspace{.65em}）？
+
+\ExamOption{A}{\texttt{void f(int a);}}
+\ExamOption{B}{\texttt{void f(int a, b);}}
+\ExamOption{C}{\texttt{void f(int a, int b, int c);}}
+\ExamOption{D}{\texttt{void f(int a, int b);}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A20-a}{A 卷 \enspace / \enspace 单选题 · 原第 10 题}{A20}{引导式解析}{\ExamRoomy}{A20-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}哪一个逗号在参数列表的最外层？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{(1,2)} 作为一个逗号表达式求值为 2，第二个实参 \texttt{3*4} 求值为 12。应匹配两个 \texttt{int} 形参，B 中第二个形参缺类型。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}D。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A21 · 原第 11 题}{book-A21}
+\begingroup
+\ExamPage{question}{A21-q}{A 卷 \enspace / \enspace 单选题 · 原第 11 题}{A21}{题目}{\ExamRoomy}{A21-a}{翻到解析}
+\begin{ExamContent}
+若有定义 \texttt{int a[5][6];}，下列表达式中与数组元素 \texttt{a[3][4]} 等价的是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{\texttt{*(*(a+3))+4}}
+\ExamOption{B}{\texttt{a[34]}}
+\ExamOption{C}{\texttt{*(*a[3]+4)}}
+\ExamOption{D}{\texttt{*(*(a+3)+4)}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A21-a}{A 卷 \enspace / \enspace 单选题 · 原第 11 题}{A21}{引导式解析}{\ExamRoomy}{A21-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}先把第一对下标 \texttt{a[3]} 改写成指针形式，再处理第二对。
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{a[3]} 等同于 \texttt{*(a+3)}，表示一整行。该行转换为指向首元素的指针，加 4 后解引用得到所求元素。A 先取这一行的首元素，再对它加 4。C 的最外层 \texttt{*} 试图解引用整数。B 使用越界的行号。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}D。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A22 · 原第 12 题}{book-A22}
+\begingroup
+\ExamPage{question}{A22-q}{A 卷 \enspace / \enspace 单选题 · 原第 12 题}{A22}{题目}{\ExamRoomy}{A22-a}{翻到解析}
+\begin{ExamContent}
+有定义 \texttt{struct student\{int num; char name[9];\};}，则不能正确定义结构数组并赋初始值的是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{\texttt{struct student stu[2]=\{1,\textquotedbl{}zhangsan\textquotedbl{},2,\textquotedbl{}lisi\textquotedbl{}\};}}
+\ExamOption{B}{\texttt{struct student stu[2]=\{\{1,\textquotedbl{}zhangsan\textquotedbl{}\},\{2,\textquotedbl{}lisi\textquotedbl{}\}\};}}
+\ExamOption{C}{\texttt{struct stu[2]=\{\{1,\textquotedbl{}zhangsan\textquotedbl{}\},\{2,\textquotedbl{}lisi\textquotedbl{}\}\};}}
+\ExamOption{D}{\texttt{struct student stu[]=\{\{1,\textquotedbl{}zhangsan\textquotedbl{}\},\{2,\textquotedbl{}lisi\textquotedbl{}\}\};}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A22-a}{A 卷 \enspace / \enspace 单选题 · 原第 12 题}{A22}{引导式解析}{\ExamRoomy}{A22-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}哪一项给出了已定义的类型 \texttt{struct student} 和对象名 \texttt{stu}？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}A 可省略内层花括号，按成员顺序初始化。B 显式划分两个结构体，D 从初始化器推得长度 2。C 把 \texttt{stu} 放到了结构体标签的位置，还缺少完整的对象声明。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}C。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A23 · 原第 13 题}{book-A23}
+\begingroup
+\ExamPage{question}{A23-q}{A 卷 \enspace / \enspace 单选题 · 原第 13 题}{A23}{题目}{\ExamRoomy}{A23-a}{翻到解析}
+\begin{ExamContent}
+若有 \texttt{int *p, a=4; p=\&a;}，下面均代表地址的一项是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{\texttt{\&a}，\texttt{\&*p}，\texttt{p}}
+\ExamOption{B}{\texttt{a}，\texttt{p}，\texttt{*\&a}}
+\ExamOption{C}{\texttt{\&*a}，\texttt{\&a}，\texttt{*p}}
+\ExamOption{D}{\texttt{*\&p}，\texttt{*p}，\texttt{\&a}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A23-a}{A 卷 \enspace / \enspace 单选题 · 原第 13 题}{A23}{引导式解析}{\ExamRoomy}{A23-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}逐个标记表达式的类型，找出每项里的整数。
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{\&a}、\texttt{\&*p}、\texttt{p} 都是 \texttt{int *}，指向 \texttt{a}。\texttt{a}、\texttt{*\&a}、\texttt{*p} 的值均是整数 4。\texttt{\&*a} 的内层尝试解引用整数，类型不对。\texttt{*\&p} 等同于 \texttt{p}，但 D 中仍有整数 \texttt{*p}。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A24 · 原第 14 题}{book-A24}
+\begingroup
+\ExamPage{question}{A24-q}{A 卷 \enspace / \enspace 单选题 · 原第 14 题}{A24}{题目}{\ExamRegular}{A24-a}{翻到解析}
+\begin{ExamContent}
+根据下面函数 \texttt{print} 的定义，选出调用 \texttt{print(5378)} 的值（\allowbreak\hspace{.65em}）。
+
+\begin{ExamCode}
+void print(long n)
+{
+    if (n==0) return;
+    else {
+        print(n/10);
+        printf("%  d", n%10);
+        return;
+    }
+}
+\end{ExamCode}
+
+\ExamOption{A}{\texttt{5  3  7  8}}
+\ExamOption{B}{\texttt{8  7  3  5}}
+\ExamOption{C}{\texttt{3  5  7  8}}
+\ExamOption{D}{\texttt{8  7  5  3}}
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A24-a}{A 卷 \enspace / \enspace 单选题 · 原第 14 题}{A24}{引导式解析}{\ExamRoomy}{A24-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}当前位的打印出现在递归调用之前还是之后？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}调用参数依次是 5378、537、53、5、0。到 0 才直接返回，随后从最内层向外打印各层的个位，依次得到 5、3、7、8。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}按数字顺序选 A。函数返回类型是 \texttt{void}，题目问的是打印结果。\texttt{n\%10} 的类型是 \texttt{long}，应使用 \texttt{printf(\textquotedbl{}\% ld\textquotedbl{}, n \% 10);}；原 \texttt{\%d} 与实参类型不匹配。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A25 · 原第 15 题}{book-A25}
+\begingroup
+\ExamPage{question}{A25-q}{A 卷 \enspace / \enspace 单选题 · 原第 15 题}{A25}{题目}{\ExamRoomy}{A25-a}{翻到解析}
+\begin{ExamContent}
+若有数组 \texttt{int a[3][4]}，以下哪个选项是对 \texttt{a} 中数组元素的非法引用（\allowbreak\hspace{.65em}）？
+
+\ExamOption{A}{\texttt{a[0][2*1]}}
+\ExamOption{B}{\texttt{a[1][3]}}
+\ExamOption{C}{\texttt{a[4-2][0]}}
+\ExamOption{D}{\texttt{a[0][4]}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A25-a}{A 卷 \enspace / \enspace 单选题 · 原第 15 题}{A25}{引导式解析}{\ExamRoomy}{A25-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}分别写出行下标和列下标的合法范围。
+
+\ExamLead{推导}\allowbreak\hspace{.65em}行下标是 0--2，列下标是 0--3。A 化简为 \texttt{a[0][2]}，C 化简为 \texttt{a[2][0]}，都合法。B 的列号 3 正好是最后一列。D 的列号 4 超出当前行。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}D。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A26 · 原第 16 题}{book-A26}
+\begingroup
+\ExamPage{question}{A26-q}{A 卷 \enspace / \enspace 单选题 · 原第 16 题}{A26}{题目}{\ExamRoomy}{A26-a}{翻到解析}
+\begin{ExamContent}
+下面函数声明中存在语法错误的是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{\texttt{BC(int a, int);}}
+\ExamOption{B}{\texttt{BC(int, int b);}}
+\ExamOption{C}{\texttt{BC(int a, int b)}}
+\ExamOption{D}{\texttt{BC(int x, int y);}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A26-a}{A 卷 \enspace / \enspace 单选题 · 原第 16 题}{A26}{引导式解析}{\ExamRoomy}{A26-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}分别检查返回类型、各参数的类型及声明末尾。
+
+\ExamLead{推导}\allowbreak\hspace{.65em}函数原型可省略参数名，A 和 B 中的未命名 \texttt{int} 形参本身没有问题。C 的末尾缺少分号。现代 C 还要求显式声明返回类型，四项均缺这个部分。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}按参考答案选 C，考的是结尾的分号。有效的现代 C 声明例如 \texttt{int BC(int a, int b);}。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A27 · 原第 17 题}{book-A27}
+\begingroup
+\ExamPage{question}{A27-q}{A 卷 \enspace / \enspace 单选题 · 原第 17 题}{A27}{题目}{\ExamRoomy}{A27-a}{翻到解析}
+\begin{ExamContent}
+以下能正确定义一维数组的选项是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{\texttt{int a[5]=\{0,1,2,3,4,5\}}}
+\ExamOption{B}{\texttt{char a=\{\textquotesingle{}A\textquotesingle{},\textquotesingle{}B\textquotesingle{},\textquotesingle{}C\textquotesingle{}\}}}
+\ExamOption{C}{\texttt{int a[5]=\{\}}}
+\ExamOption{D}{\texttt{char a[]=\{\textquotesingle{}0\textquotesingle{},\textquotesingle{}1\textquotesingle{},\textquotesingle{}2\textquotesingle{},\textquotesingle{}3\textquotesingle{},\textquotesingle{}4\textquotesingle{},\textquotesingle{}5\textquotesingle{},\textquotesingle{}\textbackslash{}0\textquotesingle{}\}}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A27-a}{A 卷 \enspace / \enspace 单选题 · 原第 17 题}{A27}{引导式解析}{\ExamRoomy}{A27-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}逐项检查有无数组方括号，以及初始值数量与容量是否匹配。
+
+\ExamLead{推导}\allowbreak\hspace{.65em}A 给 5 个元素提供了 6 个值。B 声明的是标量。D 由 7 个初始值推得长度为 7，并显式放置字符串终止符。原题四项都未排印末尾分号。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}按 C17 及此前的常用标准选 D，作为语句使用时补上分号。C23 支持空初始化器，补分号后 C 也合法，数组全为 0。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A28 · 原第 18 题}{book-A28}
+\begingroup
+\ExamPage{question}{A28-q}{A 卷 \enspace / \enspace 单选题 · 原第 18 题}{A28}{题目}{\ExamRoomy}{A28-a}{翻到解析}
+\begin{ExamContent}
+已知 \texttt{int a[2][3]=\{1,2,3,4,5,6\};}，能够访问到数字 5 的操作是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{\texttt{a[2][2]}}
+\ExamOption{B}{\texttt{a[1][2]}}
+\ExamOption{C}{\texttt{*(*(a+2)+1)}}
+\ExamOption{D}{\texttt{*(*(a+1)+1)}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A28-a}{A 卷 \enspace / \enspace 单选题 · 原第 18 题}{A28}{引导式解析}{\ExamRoomy}{A28-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}把六个数每三个分为一行，找出 5 在第几行第几列。
+
+\ExamLead{推导}\allowbreak\hspace{.65em}第二行是 4、5、6，5 对应 \texttt{a[1][1]}。先 \texttt{a+1} 到第二行，解引用得到该行，再走一列并取值。B 取到 6，A 与 C 使用越界的行号 2。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}D。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A29 · 原第 19 题}{book-A29}
+\begingroup
+\ExamPage{question}{A29-q}{A 卷 \enspace / \enspace 单选题 · 原第 19 题}{A29}{题目}{\ExamRoomy}{A29-a}{翻到解析}
+\begin{ExamContent}
+有数组定义语句 \texttt{char a[20];}，则正确的输入语句为（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{\texttt{scanf(\textquotedbl{}\%s\textquotedbl{}, \&a);}}
+\ExamOption{B}{\texttt{scanf(\textquotedbl{}\%s\textquotedbl{}, a[]);}}
+\ExamOption{C}{\texttt{gets(a[20]);}}
+\ExamOption{D}{\texttt{gets(a);}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A29-a}{A 卷 \enspace / \enspace 单选题 · 原第 19 题}{A29}{引导式解析}{\ExamRoomy}{A29-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}读入字符串时，函数需要的是单个字符、数组指针，还是首字符指针？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{a} 可转换为 \texttt{char *}。\texttt{\&a} 的类型为 \texttt{char (*)[20]}，与 \texttt{\%s} 所需类型不符。\texttt{a[]} 在此不是表达式，\texttt{a[20]} 既越界又是字符类型。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}旧教材的选项是 D。\texttt{gets} 无法限制输入长度，C11 起已移除。现代 C 读单个词可用 \texttt{scanf(\textquotedbl{}\%19s\textquotedbl{}, a);}，读一行可用 \texttt{fgets(a, sizeof a, stdin);}。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A30 · 原第 20 题}{book-A30}
+\begingroup
+\ExamPage{question}{A30-q}{A 卷 \enspace / \enspace 单选题 · 原第 20 题}{A30}{题目}{\ExamRoomy}{A30-a}{翻到解析}
+\begin{ExamContent}
+有变量定义及初始化 \texttt{FILE *p=fopen(\textquotedbl{}d:\textbackslash{}\textbackslash{}aa.txt\textquotedbl{},\textquotedbl{}r\textquotedbl{}); int x; float a; char s;}，能正确将文件中的整数、实数、字符输入到各变量的是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{\texttt{fgets(x,a,s,p);}}
+\ExamOption{B}{\texttt{fprintf(p,\textquotedbl{}\%d,\%f,\%c\textquotedbl{},x,a,s);}}
+\ExamOption{C}{\texttt{fgetc(x,a,s,p);}}
+\ExamOption{D}{\texttt{fscanf(p,\textquotedbl{}\%d,\%f,\%c\textquotedbl{},\&x,\&a,\&s);}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A30-a}{A 卷 \enspace / \enspace 单选题 · 原第 20 题}{A30}{引导式解析}{\ExamRoomy}{A30-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}从流中按格式读入多个值，需要哪一个函数？如何把结果写回变量？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{fscanf} 从文件流读取，\texttt{\%d}、\texttt{\%f}、\texttt{\%c} 分别对应 \texttt{int *}、\texttt{float *}、\texttt{char *}。格式中的两个逗号应在输入中实际出现，例如 \texttt{7,1.5,Z}。\texttt{fprintf} 用来输出，\texttt{fgets} 读一行，\texttt{fgetc} 读一个字符。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}D。实际使用时先检查 \texttt{p != NULL}，再检查读取返回值是否等于 3。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[1]{程序阅读题}{book-A-2}
+\pdfbookmark[2]{A31 · 原第 21 题}{book-A31}
+\begingroup
+\ExamPage{question}{A31-q}{A 卷 \enspace / \enspace 程序阅读题 · 原第 21 题}{A31}{题目}{\ExamCompact}{A31-a}{翻到解析}
+\begin{ExamContent}
+下面程序执行后的正确输出项是（\allowbreak\hspace{.65em}）。
+
+\begin{ExamCode}
+#include <stdio.h>
+void swap1(int a[])
+{
+    int t;
+    t=a[0]; a[0]=a[1]; a[1]=t;
+}
+void swap2(int a,int b)
+{
+    int t;
+    t=a; a=b; b=t;
+}
+int main()
+{
+    int x[2]={5,10};
+    int y[2]={5,10};
+    swap1(x);
+    swap2(y[0],y[1]);
+    printf("x: %d %d\n", x[0],x[1]);
+    printf("y: %d %d\n", y[0],y[1]);
+    return 0;
+}
+\end{ExamCode}
+
+\ExamOption{A}{第一行 \texttt{x: 5 10}，第二行 \texttt{y: 10 5}}
+\ExamOption{B}{第一行 \texttt{x: 10 5}，第二行 \texttt{y: 5 10}}
+\ExamOption{C}{第一行 \texttt{x: 10 5}，第二行 \texttt{y: 10 5}}
+\ExamOption{D}{第一行 \texttt{x: 5 10}，第二行 \texttt{y: 5 10}}
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A31-a}{A 卷 \enspace / \enspace 程序阅读题 · 原第 21 题}{A31}{引导式解析}{\ExamRoomy}{A31-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}两个调用分别把地址副本、整数副本传给了哪个函数？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{swap1(x)} 形参按指针处理，\texttt{a[0]} 与 \texttt{a[1]} 指向原数组中的两个位置，交换后 \texttt{x} 变为 \texttt{\{10,5\}}。\texttt{swap2} 改动的是两个局部整数，\texttt{y} 仍为 \texttt{\{5,10\}}。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}B。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A32 · 原第 22 题}{book-A32}
+\begingroup
+\ExamPage{question}{A32-q}{A 卷 \enspace / \enspace 程序阅读题 · 原第 22 题}{A32}{题目}{\ExamRegular}{A32-a}{翻到解析}
+\begin{ExamContent}
+以下程序的输出结果是（\allowbreak\hspace{.65em}）。
+
+\begin{ExamCode}
+#include <stdio.h>
+struct Stu {
+    char name[9];
+    int age;
+} p[5]={"Join",18,"Iris",19,"Mary",17,"Jack",16};
+for(int i=0;i<4;i++) p[4].age+=p[i].age;
+p[4].age/=4;
+printf("%d\n", p[4].age);
+\end{ExamCode}
+
+\ExamOption{A}{18}
+\ExamOption{B}{17}
+\ExamOption{C}{16}
+\ExamOption{D}{不确定}
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A32-a}{A 卷 \enspace / \enspace 程序阅读题 · 原第 22 题}{A32}{引导式解析}{\ExamRoomy}{A32-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}第五个结构体元素未列初始值，它的 \texttt{age} 从多少开始？最终使用什么除法？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}前四项年龄为 18、19、17、16，余下的 \texttt{p[4].age} 被初始化为 0。四次累加得到 70，\texttt{int} 除以 \texttt{int} 丢弃小数部分，得到 17。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}B。按程序片段求值。原样编译时应把循环、除法和输出语句放进 \texttt{main} 的函数体。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[1]{程序填空题}{book-A-3}
+\pdfbookmark[2]{A33 · 原第 1 段（第 23–26 空）}{book-A33}
+\begingroup
+\ExamPage{question}{A33-q}{A 卷 \enspace / \enspace 程序填空题 · 原第 1 段（第 23–26 空）}{A33}{题目}{\ExamDense}{A33-a}{翻到解析}
+\begin{ExamContent}
+输入一元二次方程 $ax^2+bx+c=0$ 的三个系数 \texttt{a}、\texttt{b}、\texttt{c}，计算方程的实根。定义函数计算实数根，有实根时返回 1，无实根时返回 0。
+\begin{ExamLeft}
+\begin{ExamCode}
+#include <stdio.h>
+#include <math.h>
+____(23)____ {
+    double d = b*b - 4*a*c;
+    if (d >= 0) {
+        *r1 = (-b+sqrt(d))/(2*a);
+        *r2 = (-b-sqrt(d))/(2*a);
+        ____(24)____
+    }
+    else return 0;
+}
+int main() {
+    double a,b,c,x1,x2;
+    int flag;
+    scanf("%lf%lf%lf", &a,&b,&c);
+    ____(25)____
+    ____(26)____
+        printf("x1=%lf x2=%lf\n", x1, x2);
+    else
+        printf("没有实数根\n");
+    return 0;
+}
+\end{ExamCode}
+\end{ExamLeft}
+\begin{ExamRight}
+\textbf{（23）} A. \texttt{int root(double a, double b, double c, double r1, double r2)}\newline
+B. \texttt{void root(double a, double b, double c, double r1, double r2)}\newline
+C. \texttt{void root(double a, double b, double c, double *r1, double *r2)}\newline
+D. \texttt{int root(double a, double b, double c, double *r1, double *r2)}
+
+\textbf{（24）} A. \texttt{return;}\allowbreak\hspace{.65em} B. \texttt{return *r1;}\allowbreak\hspace{.65em} C. \texttt{return *r2;}\allowbreak\hspace{.65em} D. \texttt{return 1;}
+
+\textbf{（25）} A. \texttt{root(a,b,c,\&x1,\&x2)}\allowbreak\hspace{.65em} B. \texttt{flag = root(a,b,c,x1,x2)}\newline
+C. \texttt{flag = root(a,b,c,\&x1,\&x2);}\allowbreak\hspace{.65em} D. \texttt{root(a,b,c,x1,x2);}
+
+\textbf{（26）} A. \texttt{if(flag==0)}\allowbreak\hspace{.65em} B. \texttt{if(flag\textless{}\textgreater{}0)}\allowbreak\hspace{.65em} C. \texttt{if(flag)}\allowbreak\hspace{.65em} D. \texttt{if(!flag)}
+\end{ExamRight}
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A33-a}{A 卷 \enspace / \enspace 程序填空题 · 原第 1 段（第 23–26 空）}{A33}{引导式解析}{\ExamRoomy}{A33-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}需要带回两个根和一个成败标志。哪一部分适合用返回值，哪一部分需要地址？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}（23）两个根通过 \texttt{double *} 写回，布尔意义的成败标志用 \texttt{int} 返回。（24）判别式 $d=b^2-4ac$ 非负时已写好两根，返回 1。（25）实参传入 \texttt{\&x1}、\texttt{\&x2} 并保存返回值。（26）只在 \texttt{flag} 非零时打印两根，避免读取未写入的变量。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}23 D，24 D，25 C，26 C。
+
+\ExamLead{走一遍}\allowbreak\hspace{.65em}输入 \texttt{1 -3 2}，判别式为 1，两根依次为 2、1。输入 \texttt{1 0 1}，判别式为 \ensuremath{-}4，只输出“没有实数根”。题目称为一元二次方程，前提是 \texttt{a != 0}；若允许 \texttt{a == 0}，应先处理退化情形。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A34 · 原第 2 段（第 27–30 空）}{book-A34}
+\begingroup
+\ExamPage{question}{A34-q}{A 卷 \enspace / \enspace 程序填空题 · 原第 2 段（第 27–30 空）}{A34}{题目}{\ExamDense}{A34-a}{翻到解析}
+\begin{ExamContent}
+输出 50 到 100 之间的所有素数，要求定义和调用函数 \texttt{isprime(m)}。当 \texttt{m} 为素数时返回 1，否则返回 0。素数就是只能被 1 和自身整除的正整数，1 不是素数，2 是素数。
+\begin{ExamLeft}
+\begin{ExamCode}
+#include <stdio.h>
+#include <math.h>
+int main()
+{
+    int i,isprime(int m);
+    for(i=50;i<=100;i++)
+        if(____(27)____)
+            printf("%d ",i);
+    return 0;
+}
+int isprime(int m)
+{
+    int i,k;
+    ____(28)____;
+    k=sqrt(m);
+    for(i=2;i<=k;i++)
+        if(m%i==0) ____(29)____;
+    ____(30)____;
+}
+\end{ExamCode}
+\end{ExamLeft}
+\begin{ExamRight}
+\textbf{（27）} A. \texttt{isprime(m)!=0}\allowbreak\hspace{.65em} B. \texttt{isprime(i)!=0}\allowbreak\hspace{.65em} C. \texttt{isprime(m)==0}\allowbreak\hspace{.65em} D. \texttt{isprime(i)==0}
+
+\textbf{（28）} A. \texttt{if(m!=1)return 1;}\allowbreak\hspace{.65em} B. \texttt{if(m==1)return 0;}\newline
+C. \texttt{if(m=1)return 0;}\allowbreak\hspace{.65em} D. \texttt{if(m==1)return 1;}
+
+\textbf{（29）} A. \texttt{return 0}\allowbreak\hspace{.65em} B. \texttt{return 1}\allowbreak\hspace{.65em} C. \texttt{return i\textless{}=k}\allowbreak\hspace{.65em} D. \texttt{return}
+
+\textbf{（30）} A. \texttt{return 1}\allowbreak\hspace{.65em} B. \texttt{return 0}\allowbreak\hspace{.65em} C. \texttt{return}\allowbreak\hspace{.65em} D. \texttt{return i\textless{}=k}
+\end{ExamRight}
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A34-a}{A 卷 \enspace / \enspace 程序填空题 · 原第 2 段（第 27–30 空）}{A34}{引导式解析}{\ExamRoomy}{A34-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}找出一个因子就能判定合数。要到什么时候才能判定素数？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}（27）传入当前循环变量 \texttt{i}，只打印返回非零的数。（28）排除 1。（29）合数的两个因子中至少有一个不大于平方根，找到这样的因子就返回 0。（30）全部试完仍无因子才返回 1。\texttt{i\textless{}=k} 包括完全平方数恰好落在平方根上的因子。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}27 B，28 B，29 A，30 A。
+
+\ExamLead{走一遍}\allowbreak\hspace{.65em}50 被 2 整除，49 会在试到 7 时排除，53 试除 2 到 7 均失败，保留。程序输出 \texttt{53 59 61 67 71 73 79 83 89 97}。若把函数用于任意整数，第 28 空应排除所有 \texttt{m \textless{} 2}。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A35 · 原第 3 段（第 31–33 空）}{book-A35}
+\begingroup
+\ExamPage{question}{A35-q}{A 卷 \enspace / \enspace 程序填空题 · 原第 3 段（第 31–33 空）}{A35}{题目}{\ExamDense}{A35-a}{翻到解析}
+\begin{ExamContent}
+输入两个复数，计算它们的乘积，并输出。要求将计算复数的操作定义成函数。
+\begin{ExamLeft}
+\begin{ExamCode}
+#include <stdio.h>
+struct comp {
+    double imag, real;
+}
+void main(){
+    struct comp s1,s2,result;
+    struct comp cj(struct comp a, struct comp b);
+    scanf("%lf %lf %lf %lf", ____(31)____);
+    result = ____(32)____;
+    printf("%.2f+%.2fi\n", z.real, z.imag);
+}
+____(33)____ cj(struct comp a, struct comp b){
+    struct comp c;
+    c.real = a.real * b.real;
+    c.imag = a.imag * b.imag;
+    return c;
+}
+\end{ExamCode}
+\end{ExamLeft}
+\begin{ExamRight}
+\textbf{（31）} A. \texttt{a.real, a.imag, b.real, b.imag}\allowbreak\hspace{.65em} B. \texttt{\&a.real, \&a.imag, \&b.real, \&b.imag}\newline
+C. \texttt{a.\&real, a.\&imag, b.\&real, b.\&imag}\allowbreak\hspace{.65em} D. \texttt{a-\textgreater{}real, a-\textgreater{}imag, b-\textgreater{}real, b-\textgreater{}imag}
+
+\textbf{（32）} A. \texttt{cj(\&s1,\&s2)}\allowbreak\hspace{.65em} B. \texttt{cj(*s1,*s2)}\allowbreak\hspace{.65em} C. \texttt{cj(s1,s2)}\allowbreak\hspace{.65em} D. \texttt{cj(a,b)}
+
+\textbf{（33）} A. \texttt{comp}\allowbreak\hspace{.65em} B. \texttt{struct}\allowbreak\hspace{.65em} C. \texttt{struct comp}\allowbreak\hspace{.65em} D. \texttt{double}
+\end{ExamRight}
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A35-a}{A 卷 \enspace / \enspace 程序填空题 · 原第 3 段（第 31–33 空）}{A35}{引导式解析}{\ExamCompact}{A35-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}\texttt{main} 中真正存在的复数对象叫什么？展开 $(u+vi)(s+ti)$ 时，$i^2$ 等于多少？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{scanf} 需要四个 \texttt{double *}。第 31 空的 B 符合命题的取地址意图，但 \texttt{a}、\texttt{b} 仅在 \texttt{cj} 的形参作用域内。第 32 空按值传入 \texttt{s1} 和 \texttt{s2}，因此选 C。第 33 空返回结构体，也选 C。展开乘积得到实部 $us-vt$ 和虚部 $ut+vs$。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}参考答案为 31 B、32 C、33 C。第 31 空实际应为 \texttt{\&s1.real, \&s1.imag, \&s2.real, \&s2.imag}，四个选项都无法直接编译。题面还漏了结构体定义后的分号，\texttt{z} 应为 \texttt{result}，乘积计算也需要修正。
+
+\ExamLead{可运行写法}
+
+\begin{ExamCode}
+#include <stdio.h>
+struct comp { double imag, real; };
+
+struct comp cj(struct comp a, struct comp b)
+{
+    return (struct comp){
+        .real = a.real*b.real - a.imag*b.imag,
+        .imag = a.real*b.imag + a.imag*b.real
+    };
+}
+int main(void)
+{
+    struct comp s1, s2;
+    if (scanf("%lf %lf %lf %lf", &s1.real, &s1.imag, &s2.real, &s2.imag) != 4)
+        return 1;
+    struct comp result = cj(s1, s2);
+    printf("%.2f%+.2fi\n", result.real, result.imag);
+    return 0;
+}
+\end{ExamCode}
+
+输入 \texttt{1 2 3 4}，即 $(1+2i)(3+4i)$，输出 \texttt{-5.00+10.00i}。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[1]{编程题}{book-A-4}
+\pdfbookmark[2]{A36 · 原第 1 题}{book-A36}
+\begingroup
+\ExamPage{question}{A36-q}{A 卷 \enspace / \enspace 编程题 · 原第 1 题}{A36}{题目}{\ExamRoomy}{A36-a}{翻到解析}
+\begin{ExamContent}
+键盘输入正整数 \texttt{m,n}，请写函数 \texttt{fact(n)} 用于求 \texttt{n} 的阶乘（假设 \texttt{fact} 返回值大小在 \texttt{int} 范围内），并且在 \texttt{main} 函数中计算并输出 $C_m^n$（保留到小数点后两位）。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A36-a}{A 卷 \enspace / \enspace 编程题 · 原第 1 题}{A36}{引导式解析}{\ExamCompact}{A36-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}组合数需要哪三个阶乘？当 \texttt{m == n} 时其中哪一个参数为零？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}用 1 初始化积，循环乘到 \texttt{n}，零次循环便得到 $0!=1$。先确认 \texttt{1 \textless{}= n \textless{}= m}。把第一个阶乘转换为 \texttt{double} 后依次除以另外两个，可保留小数并避免在整数中计算分母。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}按 $C_m^n=\frac{m!}{n!(m-n)!}$ 计算，输出用 \texttt{\%.2f}。题设保证阶乘能用 \texttt{int} 表示，示例代码也检查了超出范围的输入。
+
+\begin{ExamCode}
+#include <limits.h>
+#include <stdio.h>
+
+int fact(int n)
+{
+    int value = 1;
+    for (int i = 2; i <= n; ++i) {
+        if (value > INT_MAX / i) return 0;
+        value *= i;
+    }
+    return value;
+}
+int main(void)
+{
+    int m, n;
+    if (scanf("%d%d", &m, &n) != 2 || n < 1 || n > m) return 1;
+    int numerator = fact(m);
+    if (numerator == 0) return 1;
+    double value = (double)numerator / fact(n) / fact(m - n);
+    printf("%.2f\n", value);
+    return 0;
+}
+\end{ExamCode}
+
+\ExamLead{自检}\allowbreak\hspace{.65em}\texttt{5 2} 输出 \texttt{10.00}，\texttt{5 5} 输出 \texttt{1.00}。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A37 · 原第 2 题}{book-A37}
+\begingroup
+\ExamPage{question}{A37-q}{A 卷 \enspace / \enspace 编程题 · 原第 2 题}{A37}{题目}{\ExamRoomy}{A37-a}{翻到解析}
+\begin{ExamContent}
+从键盘输入一行字符，以回车结束，分别统计其中的英文字母、数字字符、其他字符（不含最后的回车符）的个数。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A37-a}{A 卷 \enspace / \enspace 编程题 · 原第 2 题}{A37}{引导式解析}{\ExamCompact}{A37-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}什么时候应该停读？空格和标点进入哪一类？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}逐个读取，用 \texttt{int} 保存 \texttt{getchar} 的返回值以区分 \texttt{EOF}。在分类前处理换行或回车。先判断英文字母，再判断数字，其余归为其他。原参考程序用 \texttt{fgets} 后遍历到 \texttt{\textquotesingle{}\textbackslash{}0\textquotesingle{}}，若读取了换行，会把它错计为其他。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}每个非行尾字节恰好计入一类。下例按题目的英文字母、数字和单字节字符分类。若按 Unicode 字符统计多字节文本，可参照 B37 的读取方式。
+
+\begin{ExamCode}
+#include <stdio.h>
+
+int main(void)
+{
+    size_t letters = 0, digits = 0, others = 0;
+    int ch;
+    while ((ch = getchar()) != EOF && ch != '\n' && ch != '\r') {
+        if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z'))
+            ++letters;
+        else if (ch >= '0' && ch <= '9')
+            ++digits;
+        else
+            ++others;
+    }
+    printf("字母：%zu，数字：%zu，其他：%zu\n", letters, digits, others);
+    return ferror(stdin) ? 1 : 0;
+}
+\end{ExamCode}
+
+\ExamLead{自检}\allowbreak\hspace{.65em}输入 \texttt{A1 b!} 后回车，字母 2 个、数字 1 个、其他 2 个。空行三项都是 0。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{A38 · 原第 3 题}{book-A38}
+\begingroup
+\ExamPage{question}{A38-q}{A 卷 \enspace / \enspace 编程题 · 原第 3 题}{A38}{题目}{\ExamRoomy}{A38-a}{翻到解析}
+\begin{ExamContent}
+键盘输入 \texttt{n} 个整数，保存到数组中，统计下标为偶数且数组元素为奇数的元素的个数并求它们的和。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{A38-a}{A 卷 \enspace / \enspace 编程题 · 原第 3 题}{A38}{引导式解析}{\ExamCompact}{A38-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}首元素的下标是什么？怎样判断负数也是奇数？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}偶数下标从 0 开始，遍历时每次加 2 即可。奇数的判断条件用 \texttt{a[i] \% 2 != 0}，这样也包含余数为 \ensuremath{-}1 的负奇数。只有符合两个条件的元素才增加计数并加入总和。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}先保存完整数组，再检查下标 \texttt{0, 2, 4, ...} 对应的元素。示例用 \texttt{long long} 存放总和。
+
+\begin{ExamCode}
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void)
+{
+    int n, count = 0;
+    long long sum = 0;
+    if (scanf("%d", &n) != 1 || n < 0) return 1;
+    if ((size_t)n > SIZE_MAX / sizeof(int)) return 1;
+    int *a = n ? malloc((size_t)n * sizeof *a) : NULL;
+    if (n && !a) return 1;
+    for (int i = 0; i < n; ++i) {
+        if (scanf("%d", &a[i]) != 1) { free(a); return 1; }
+    }
+    for (size_t i = 0; i < (size_t)n; i += 2)
+        if (a[i] % 2 != 0) { ++count; sum += a[i]; }
+    printf("count=%d, sum=%lld\n", count, sum);
+    free(a);
+    return 0;
+}
+\end{ExamCode}
+
+\ExamLead{自检}\allowbreak\hspace{.65em}输入 \texttt{6 1 7 -3 8 6 9}，只计入下标 0、2 的 1 和 \ensuremath{-}3，个数为 2，总和为 \ensuremath{-}2。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[0]{B 卷}{book-B}
+\pdfbookmark[1]{判断题}{book-B-0}
+\pdfbookmark[2]{B01 · 原第 1 题}{book-B01}
+\begingroup
+\ExamPage{question}{B01-q}{B 卷 \enspace / \enspace 判断题（A 对，B 错） · 原第 1 题}{B01}{题目}{\ExamRoomy}{B01-a}{翻到解析}
+\begin{ExamContent}
+构成数组的各个元素的数据类型一定要相同。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B01-a}{B 卷 \enspace / \enspace 判断题 · 原第 1 题}{B01}{引导式解析}{\ExamRoomy}{B01-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}\texttt{double a[4]} 声明了四个什么类型的元素？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{double} 是整个数组的元素类型，所以 \texttt{a[0]} 至 \texttt{a[3]} 都是 \texttt{double}。例如初始化 \texttt{double a[2]=\{1, 2.5\};} 时，整数初始值 1 转换为 \texttt{double}，两个元素的类型相同。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A，对。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B02 · 原第 2 题}{book-B02}
+\begingroup
+\ExamPage{question}{B02-q}{B 卷 \enspace / \enspace 判断题（A 对，B 错） · 原第 2 题}{B02}{题目}{\ExamRoomy}{B02-a}{翻到解析}
+\begin{ExamContent}
+系统判断字符串结束的标志是 \texttt{\textquotesingle{}\textbackslash{}0\textquotesingle{}}。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B02-a}{B 卷 \enspace / \enspace 判断题 · 原第 2 题}{B02}{引导式解析}{\ExamRoomy}{B02-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}\texttt{\textquotedbl{}abc\textquotedbl{}} 放进省略长度的字符数组后，共有几个元素？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}前三个元素存放 \texttt{a}、\texttt{b}、\texttt{c}，第四个存放值为 0 的 \texttt{\textquotesingle{}\textbackslash{}0\textquotesingle{}}。字符串函数扫描到它停止。字符 \texttt{\textquotesingle{}0\textquotesingle{}} 是可见的数字字符，具有不同的值。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A，对。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B03 · 原第 3 题}{book-B03}
+\begingroup
+\ExamPage{question}{B03-q}{B 卷 \enspace / \enspace 判断题（A 对，B 错） · 原第 3 题}{B03}{题目}{\ExamRoomy}{B03-a}{翻到解析}
+\begin{ExamContent}
+\texttt{void} 类型的函数一定没有参数。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B03-a}{B 卷 \enspace / \enspace 判断题 · 原第 3 题}{B03}{引导式解析}{\ExamRoomy}{B03-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}\texttt{void print(int n)} 的前一个单词和括号各控制什么？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}函数名之前的 \texttt{void} 指明函数不返回值，括号中的 \texttt{int n} 是其形参。\texttt{void print(void)} 才同时表示无返回值、无参数。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}B，错。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B04 · 原第 4 题}{book-B04}
+\begingroup
+\ExamPage{question}{B04-q}{B 卷 \enspace / \enspace 判断题（A 对，B 错） · 原第 4 题}{B04}{题目}{\ExamRoomy}{B04-a}{翻到解析}
+\begin{ExamContent}
+\texttt{main} 函数必须写在一个 C 程序的最前面。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B04-a}{B 卷 \enspace / \enspace 判断题 · 原第 4 题}{B04}{引导式解析}{\ExamRoomy}{B04-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}程序从哪个函数开始执行，与该函数在源代码中的位置有关吗？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}常规 C 程序从 \texttt{main} 开始执行。源文件可以先定义辅助函数，再定义 \texttt{main}；也可以先写辅助函数的声明，在 \texttt{main} 之后实现。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}B，错。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B05 · 原第 5 题}{book-B05}
+\begingroup
+\ExamPage{question}{B05-q}{B 卷 \enspace / \enspace 判断题（A 对，B 错） · 原第 5 题}{B05}{题目}{\ExamRoomy}{B05-a}{翻到解析}
+\begin{ExamContent}
+设有说明 \texttt{struct stud \{ char num[8];char name[10];\};}，\texttt{stud} 只是一个类型名，系统没有为它分配存储空间。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B05-a}{B 卷 \enspace / \enspace 判断题 · 原第 5 题}{B05}{引导式解析}{\ExamRoomy}{B05-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}右花括号后面有对象名吗？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}这条语句定义结构体布局，\texttt{stud} 是结构体标签，完整的类型写法是 \texttt{struct stud}。声明 \texttt{struct stud x;} 才定义对象 \texttt{x}，其中含 \texttt{num} 和 \texttt{name} 两个数组成员。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A，对，题意是定义类型本身不会创建结构体对象。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B06 · 原第 6 题}{book-B06}
+\begingroup
+\ExamPage{question}{B06-q}{B 卷 \enspace / \enspace 判断题（A 对，B 错） · 原第 6 题}{B06}{题目}{\ExamRoomy}{B06-a}{翻到解析}
+\begin{ExamContent}
+自定义函数中若缺省函数值类型，则隐含的类型是 \texttt{int}。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B06-a}{B 卷 \enspace / \enspace 判断题 · 原第 6 题}{B06}{引导式解析}{\ExamRoomy}{B06-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}你是在按旧式 C 语法作答，还是按 C99 及更新标准检查？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}在旧式 C 中，省略函数返回类型可隐含为 \texttt{int}。C99 起取消了隐式 \texttt{int}，需要写明返回类型，例如 \texttt{int f(void)}。两个标准下的判定不同。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}按原卷的旧式 C 口径选 A。按现代 C 口径应判错。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B07 · 原第 7 题}{book-B07}
+\begingroup
+\ExamPage{question}{B07-q}{B 卷 \enspace / \enspace 判断题（A 对，B 错） · 原第 7 题}{B07}{题目}{\ExamRoomy}{B07-a}{翻到解析}
+\begin{ExamContent}
+用 \texttt{\textquotedbl{}r\textquotedbl{}} 方式打开的文件必须是已经存在的文件。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B07-a}{B 卷 \enspace / \enspace 判断题 · 原第 7 题}{B07}{引导式解析}{\ExamRoomy}{B07-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}如果路径指向不存在的文件，打开操作应创建它吗？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{\textquotedbl{}r\textquotedbl{}} 打开已有文件供读取，不创建文件。路径不存在时 \texttt{fopen} 返回 \texttt{NULL}。文件存在时也可能因权限等原因打开失败。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A，对。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B08 · 原第 8 题}{book-B08}
+\begingroup
+\ExamPage{question}{B08-q}{B 卷 \enspace / \enspace 判断题（A 对，B 错） · 原第 8 题}{B08}{题目}{\ExamRoomy}{B08-a}{翻到解析}
+\begin{ExamContent}
+语句 \texttt{double *p=\&x, x;} 使指针变量 \texttt{p} 指向变量 \texttt{x}。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B08-a}{B 卷 \enspace / \enspace 判断题 · 原第 8 题}{B08}{引导式解析}{\ExamRoomy}{B08-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}在初始化 \texttt{p} 的表达式里，右侧列表中声明的 \texttt{x} 是否已经进入作用域？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}声明列表从左到右，后面声明的 \texttt{x} 对 \texttt{\&x} 尚不可见。若没有更外层已声明的 \texttt{x}，编译会报未声明。应先声明 \texttt{x}，例如 \texttt{double x, *p=\&x;}。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}B，错。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B09 · 原第 9 题}{book-B09}
+\begingroup
+\ExamPage{question}{B09-q}{B 卷 \enspace / \enspace 判断题（A 对，B 错） · 原第 9 题}{B09}{题目}{\ExamRoomy}{B09-a}{翻到解析}
+\begin{ExamContent}
+语句 \texttt{return(a,b);} 则函数可以返回两个值。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B09-a}{B 卷 \enspace / \enspace 判断题 · 原第 9 题}{B09}{引导式解析}{\ExamRoomy}{B09-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}把 \texttt{(a,b)} 当作一个整体，它的结果由左边还是右边决定？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}它是一个逗号表达式，先求左边，结果取右边。若写成 \texttt{return (a++, b);}，\texttt{a++} 的副作用仍发生，返回值仍是 \texttt{b}。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}B，错。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B10 · 原第 10 题}{book-B10}
+\begingroup
+\ExamPage{question}{B10-q}{B 卷 \enspace / \enspace 判断题（A 对，B 错） · 原第 10 题}{B10}{题目}{\ExamRoomy}{B10-a}{翻到解析}
+\begin{ExamContent}
+若有说明 \texttt{int a[][3]=\{1,2,3,4,5,6,7\};}，则数组 \texttt{a} 第一维大小是 3。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B10-a}{B 卷 \enspace / \enspace 判断题 · 原第 10 题}{B10}{引导式解析}{\ExamRoomy}{B10-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}每一行装满三个数时，第二行结束后还剩几个初始值？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}两行填入前六个数，7 放入第三行第一列，第三行剩余位置自动补 0。需要三行才能容纳已有初始值。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A，对。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[1]{单选题}{book-B-1}
+\pdfbookmark[2]{B11 · 原第 11 题}{book-B11}
+\begingroup
+\ExamPage{question}{B11-q}{B 卷 \enspace / \enspace 单选题 · 原第 11 题}{B11}{题目}{\ExamRoomy}{B11-a}{翻到解析}
+\begin{ExamContent}
+在执行语句 \texttt{int a[][3]=\{1,2,3,4,5,6\};} 后，\texttt{a[1][0]} 的值是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{4}
+\ExamOption{B}{1}
+\ExamOption{C}{2}
+\ExamOption{D}{3}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B11-a}{B 卷 \enspace / \enspace 单选题 · 原第 11 题}{B11}{引导式解析}{\ExamRoomy}{B11-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}\texttt{a[1][0]} 读的是哪一行的哪一列？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}每行三个元素，第一行为 \texttt{1,2,3}，第二行为 \texttt{4,5,6}。下标从 0 开始，行号 1、列号 0 对应第二行第一个元素。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A，4。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B12 · 原第 12 题}{book-B12}
+\begingroup
+\ExamPage{question}{B12-q}{B 卷 \enspace / \enspace 单选题 · 原第 12 题}{B12}{题目}{\ExamRoomy}{B12-a}{翻到解析}
+\begin{ExamContent}
+若已有定义 \texttt{char str[81];}，要将键盘输入的字符串 \texttt{\textquotedbl{}my book\textquotedbl{}} 赋给 \texttt{str}，应使用（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{\texttt{scanf(\textquotedbl{}\%s\textquotedbl{},str);}}
+\ExamOption{B}{\texttt{gets(str);}}
+\ExamOption{C}{\texttt{str=\textquotedbl{}my book\textquotedbl{};}}
+\ExamOption{D}{\texttt{getchar(str);}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B12-a}{B 卷 \enspace / \enspace 单选题 · 原第 12 题}{B12}{引导式解析}{\ExamRoomy}{B12-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}输入中有一个空格，选项中哪一个能按整行读取？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{\%s} 遇空白停止，只得到 \texttt{my}。定义后的数组不能整体赋值，\texttt{getchar()} 不接收缓冲区参数。旧式 \texttt{gets} 读取到换行，可以保留单词之间的空格。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}按原卷选 B。C11 起已移除 \texttt{gets}。现代 C 可用 \texttt{fgets(str, sizeof str, stdin);} 读取，再按需去掉行尾换行。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B13 · 原第 13 题}{book-B13}
+\begingroup
+\ExamPage{question}{B13-q}{B 卷 \enspace / \enspace 单选题 · 原第 13 题}{B13}{题目}{\ExamRoomy}{B13-a}{翻到解析}
+\begin{ExamContent}
+给出定义 \texttt{char x[]=\textquotedbl{}abcdefg\textquotedbl{}; char y[]=\{\textquotesingle{}a\textquotesingle{},\textquotesingle{}b\textquotesingle{},\textquotesingle{}c\textquotesingle{},\textquotesingle{}d\textquotesingle{},\textquotesingle{}e\textquotesingle{},\textquotesingle{}f\textquotesingle{},\textquotesingle{}g\textquotesingle{}\};}，则正确的叙述为（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{数组 \texttt{x} 和数组 \texttt{y} 等价}
+\ExamOption{B}{数组 \texttt{x} 和数组 \texttt{y} 的长度相同}
+\ExamOption{C}{数组 \texttt{x} 的长度大于数组 \texttt{y} 的长度}
+\ExamOption{D}{数组 \texttt{x} 的长度小于数组 \texttt{y} 的长度}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B13-a}{B 卷 \enspace / \enspace 单选题 · 原第 13 题}{B13}{引导式解析}{\ExamRoomy}{B13-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}两种初始化写法分别怎样处理 \texttt{\textquotesingle{}\textbackslash{}0\textquotesingle{}}？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}字符串字面量带一个结尾的 \texttt{\textquotesingle{}\textbackslash{}0\textquotesingle{}}，因此 \texttt{x} 有 8 个元素。字符列表只列出 7 个元素，且没有终止符，因此 \texttt{y} 长度为 7。可以用 \texttt{sizeof x} 与 \texttt{sizeof y} 检查数组容量，不应把 \texttt{y} 直接传给 \texttt{strlen}。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}C。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B14 · 原第 14 题}{book-B14}
+\begingroup
+\ExamPage{question}{B14-q}{B 卷 \enspace / \enspace 单选题 · 原第 14 题}{B14}{题目}{\ExamRoomy}{B14-a}{翻到解析}
+\begin{ExamContent}
+以下正确的函数说明是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{\texttt{int fun(int, int);}}
+\ExamOption{B}{\texttt{int fun(int x,y);}}
+\ExamOption{C}{\texttt{int fun(x,y);}}
+\ExamOption{D}{\texttt{int fun(int x; int y)}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B14-a}{B 卷 \enspace / \enspace 单选题 · 原第 14 题}{B14}{引导式解析}{\ExamRoomy}{B14-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}声明中必须写参数的名字，还是必须写参数类型？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}原型可以省略参数名，但每个参数要有类型。A 给两个参数分别声明 \texttt{int}。B 中 \texttt{y} 缺类型，C 缺参数类型，D 用分号分隔参数且缺少末尾的分号。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B15 · 原第 15 题}{book-B15}
+\begingroup
+\ExamPage{question}{B15-q}{B 卷 \enspace / \enspace 单选题 · 原第 15 题}{B15}{题目}{\ExamRoomy}{B15-a}{翻到解析}
+\begin{ExamContent}
+已知 \texttt{FILE *fp; int x=123; fp=fopen(\textquotedbl{}out.dat\textquotedbl{},\textquotedbl{}w\textquotedbl{});}，要将变量 \texttt{x} 的值以文本形式保存到磁盘文件 \texttt{out.dat}，哪个函数调用正确（\allowbreak\hspace{.65em}）？
+
+\ExamOption{A}{\texttt{fprintf(\textquotedbl{}\%d\textquotedbl{},x);}}
+\ExamOption{B}{\texttt{fprintf(fp,\textquotedbl{}\%d\textquotedbl{},x);}}
+\ExamOption{C}{\texttt{fprintf(\textquotedbl{}\%d\textquotedbl{},x,fp);}}
+\ExamOption{D}{\texttt{fprintf(\textquotedbl{}out.dat\textquotedbl{},\textquotedbl{}\%d\textquotedbl{},x);}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B15-a}{B 卷 \enspace / \enspace 单选题 · 原第 15 题}{B15}{引导式解析}{\ExamRoomy}{B15-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}\texttt{fprintf} 怎样知道应该把格式化的文字写到哪里？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}第一个参数是已打开的 \texttt{FILE *}，第二个是格式串，随后是要输出的值。\texttt{\%d} 将整数 123 转成文本 \texttt{123}。文件名已经在 \texttt{fopen} 时提供。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}B。使用时应先检查打开成功，写完后关闭文件。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B16 · 原第 16 题}{book-B16}
+\begingroup
+\ExamPage{question}{B16-q}{B 卷 \enspace / \enspace 单选题 · 原第 16 题}{B16}{题目}{\ExamRoomy}{B16-a}{翻到解析}
+\begin{ExamContent}
+假定 \texttt{int} 类型变量占用 4 个字节，有定义 \texttt{int x[10]=\{0,2,4\};}，则数组 \texttt{x} 在内存中所占字节数是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{3}
+\ExamOption{B}{12}
+\ExamOption{C}{10}
+\ExamOption{D}{40}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B16-a}{B 卷 \enspace / \enspace 单选题 · 原第 16 题}{B16}{引导式解析}{\ExamRoomy}{B16-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}初始值只给了三个，数组的声明长度是否跟着变为三个？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}声明规定 10 个元素，剩下 7 个元素补 0。\texttt{sizeof x} 等于 10 乘以单个元素的大小 4。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}D，40 字节。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B17 · 原第 17 题}{book-B17}
+\begingroup
+\ExamPage{question}{B17-q}{B 卷 \enspace / \enspace 单选题 · 原第 17 题}{B17}{题目}{\ExamRoomy}{B17-a}{翻到解析}
+\begin{ExamContent}
+已知 \texttt{int a[2][3]=\{1,2,3,4,5,6\};}，能够访问到数字 5 的操作是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{\texttt{a[2][2]}}
+\ExamOption{B}{\texttt{a[1][2]}}
+\ExamOption{C}{\texttt{*(*(a+2)+1)}}
+\ExamOption{D}{\texttt{*(*(a+1)+1)}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B17-a}{B 卷 \enspace / \enspace 单选题 · 原第 17 题}{B17}{引导式解析}{\ExamRoomy}{B17-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}把 5 的下标写成 \texttt{a[行][列]}，再把这两个下标各替换一次。
+
+\ExamLead{推导}\allowbreak\hspace{.65em}5 在第二行第二列，对应 \texttt{a[1][1]}。按 \texttt{v[k] == *(v+k)} 展开，可得 \texttt{*(*(a+1)+1)}。行号 2 越界，\texttt{a[1][2]} 等于 6。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}D。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B18 · 原第 18 题}{book-B18}
+\begingroup
+\ExamPage{question}{B18-q}{B 卷 \enspace / \enspace 单选题 · 原第 18 题}{B18}{题目}{\ExamRoomy}{B18-a}{翻到解析}
+\begin{ExamContent}
+一个数据类型为 \texttt{void} 的函数中可以没有 \texttt{return} 语句，那么函数被调用时（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{没有返回值}
+\ExamOption{B}{返回一个系统默认值}
+\ExamOption{C}{返回值由用户临时决定}
+\ExamOption{D}{返回一个不确定的值}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B18-a}{B 卷 \enspace / \enspace 单选题 · 原第 18 题}{B18}{引导式解析}{\ExamRoomy}{B18-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}返回控制权与返回一个数值是同一件事吗？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{void} 函数可以执行到函数体末尾，也可用不带表达式的 \texttt{return;} 提前结束。两种情况都把控制交还给调用处，且不提供可用于赋值的结果。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B19 · 原第 19 题}{book-B19}
+\begingroup
+\ExamPage{question}{B19-q}{B 卷 \enspace / \enspace 单选题 · 原第 19 题}{B19}{题目}{\ExamRoomy}{B19-a}{翻到解析}
+\begin{ExamContent}
+一个 C 语言程序由（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{一个主程序和若干子程序组成}
+\ExamOption{B}{函数组成}
+\ExamOption{C}{若干过程组成}
+\ExamOption{D}{若干子程序组成}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B19-a}{B 卷 \enspace / \enspace 单选题 · 原第 19 题}{B19}{引导式解析}{\ExamRoomy}{B19-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}在 C 的术语里，\texttt{main} 和编写的辅助例程都叫什么？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}它们都叫函数。普通程序的入口是 \texttt{main} 函数，最短的程序可以只有 \texttt{main}。源文件还可以有全局声明、类型定义和预处理指令，题目考的是组织可执行逻辑的基本单位。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}B。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B20 · 原第 20 题}{book-B20}
+\begingroup
+\ExamPage{question}{B20-q}{B 卷 \enspace / \enspace 单选题 · 原第 20 题}{B20}{题目}{\ExamRoomy}{B20-a}{翻到解析}
+\begin{ExamContent}
+若有 \texttt{int *p, a=4; p=\&a;}，下面均代表地址的一项是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{\texttt{\&a}，\texttt{\&*p}，\texttt{p}}
+\ExamOption{B}{\texttt{a}，\texttt{p}，\texttt{*\&a}}
+\ExamOption{C}{\texttt{\&*a}，\texttt{\&a}，\texttt{*p}}
+\ExamOption{D}{\texttt{*\&p}，\texttt{*p}，\texttt{\&a}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B20-a}{B 卷 \enspace / \enspace 单选题 · 原第 20 题}{B20}{引导式解析}{\ExamRoomy}{B20-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}用“指针”或“整数”标注 \texttt{a}、\texttt{p}、\texttt{*p}。
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{a} 与 \texttt{*p} 都是整数对象，\texttt{p} 保存地址。\texttt{\&a} 和 \texttt{\&*p} 都得到 \texttt{a} 的地址。B、D 含整数项，C 的 \texttt{\&*a} 还对整数施用了间接访问运算符。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B21 · 原第 21 题}{book-B21}
+\begingroup
+\ExamPage{question}{B21-q}{B 卷 \enspace / \enspace 单选题 · 原第 21 题}{B21}{题目}{\ExamRoomy}{B21-a}{翻到解析}
+\begin{ExamContent}
+若有数组 \texttt{int a[3][4]}，以下哪个选项是对 \texttt{a} 中数组元素的非法引用（\allowbreak\hspace{.65em}）？
+
+\ExamOption{A}{\texttt{a[0][2*1]}}
+\ExamOption{B}{\texttt{a[1][3]}}
+\ExamOption{C}{\texttt{a[4-2][0]}}
+\ExamOption{D}{\texttt{a[0][4]}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B21-a}{B 卷 \enspace / \enspace 单选题 · 原第 21 题}{B21}{引导式解析}{\ExamRoomy}{B21-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}分别计算两个下标，能否用“整个二维数组还有空间”来判断合法性？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{a[0]} 本身是一行，含四个元素，最多访问到 \texttt{a[0][3]}。不能用 \texttt{a[0][4]} 跨到下一行。A、B、C 的行列下标都在范围内。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}D。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B22 · 原第 22 题}{book-B22}
+\begingroup
+\ExamPage{question}{B22-q}{B 卷 \enspace / \enspace 单选题 · 原第 22 题}{B22}{题目}{\ExamRegular}{B22-a}{翻到解析}
+\begin{ExamContent}
+根据下面函数 \texttt{f}，选出 \texttt{f(f(3))} 的值（\allowbreak\hspace{.65em}）。
+
+\begin{ExamCode}
+int f(int x)
+{
+    static int k=0;
+    x=x+k;
+    k--;
+    return x;
+}
+\end{ExamCode}
+
+\ExamOption{A}{5}
+\ExamOption{B}{3}
+\ExamOption{C}{2}
+\ExamOption{D}{4}
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B22-a}{B 卷 \enspace / \enspace 单选题 · 原第 22 题}{B22}{引导式解析}{\ExamRoomy}{B22-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}先执行哪一次调用？第二次进入 \texttt{f} 时，\texttt{k} 会重新变成 0 吗？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}先算内层 \texttt{f(3)}，得到 \texttt{3+0=3}，随后 \texttt{k} 减至 \ensuremath{-}1。\texttt{k} 是静态局部变量，状态保留。外层以 3 为参数，得到 \texttt{3+(-1)=2}，然后 \texttt{k} 变为 \ensuremath{-}2。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}C，2。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B23 · 原第 23 题}{book-B23}
+\begingroup
+\ExamPage{question}{B23-q}{B 卷 \enspace / \enspace 单选题 · 原第 23 题}{B23}{题目}{\ExamRoomy}{B23-a}{翻到解析}
+\begin{ExamContent}
+下列叙述中，不正确的是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{函数 \texttt{f} 可以用 \texttt{f(f(x))} 形式调用，这种调用形式是递归调用。}
+\ExamOption{B}{函数调用时，形参变量只有在被调用时才被创建（分配存储单元）。}
+\ExamOption{C}{函数调用时，实参可以是常量、变量或表达式。}
+\ExamOption{D}{函数中可以没有 \texttt{return} 语句，也可以有多条 \texttt{return} 语句。}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B23-a}{B 卷 \enspace / \enspace 单选题 · 原第 23 题}{B23}{引导式解析}{\ExamRoomy}{B23-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}外层 \texttt{f} 开始执行时，内层 \texttt{f} 是否还在执行？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}内层调用先结束，将结果作为外层调用的实参。这是两个先后进行的调用。递归要求在函数执行过程中再次直接或间接调用自身。形参随函数调用取得值，\texttt{void} 函数可无 \texttt{return}，函数也可在几个分支里各自返回。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B24 · 原第 24 题}{book-B24}
+\begingroup
+\ExamPage{question}{B24-q}{B 卷 \enspace / \enspace 单选题 · 原第 24 题}{B24}{题目}{\ExamRoomy}{B24-a}{翻到解析}
+\begin{ExamContent}
+以下能对二维数组 \texttt{a} 进行正确初始化的语句为（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{\texttt{int a[2][]=\{\{1\},\{4,5\}\};}}
+\ExamOption{B}{\texttt{int a[2][3]=\{1,2,3,4,5,6,7\};}}
+\ExamOption{C}{\texttt{int a[][]=\{1,2,3,4,5,6\};}}
+\ExamOption{D}{\texttt{int a[][3]=\{1,2,3,4,5\};}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B24-a}{B 卷 \enspace / \enspace 单选题 · 原第 24 题}{B24}{引导式解析}{\ExamRoomy}{B24-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}编译器要先知道每行多少列，才能从已有初始值推断什么？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}只可省略最外层长度。A 和 C 缺列数。B 最多容纳 6 个初始值，却给了 7 个。D 每行 3 个，推得两行，第二行末尾补 0。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}D，初始化为 \texttt{\{\{1,2,3\},\{4,5,0\}\}}。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B25 · 原第 25 题}{book-B25}
+\begingroup
+\ExamPage{question}{B25-q}{B 卷 \enspace / \enspace 单选题 · 原第 25 题}{B25}{题目}{\ExamRegular}{B25-a}{翻到解析}
+\begin{ExamContent}
+若有以下定义语句，则对结构变量 \texttt{stu} 成员的引用错误的是（\allowbreak\hspace{.65em}）。
+
+\begin{ExamCode}
+struct date { int y,m,d; };
+struct student {
+    int num;
+    char name[9];
+    struct date bir;
+} stu,*p=&stu;
+\end{ExamCode}
+
+\ExamOption{A}{\texttt{p-\textgreater{}bir-\textgreater{}y}}
+\ExamOption{B}{\texttt{p-\textgreater{}bir.y}}
+\ExamOption{C}{\texttt{stu.bir.y}}
+\ExamOption{D}{\texttt{stu.name}}
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B25-a}{B 卷 \enspace / \enspace 单选题 · 原第 25 题}{B25}{引导式解析}{\ExamRoomy}{B25-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}\texttt{p-\textgreater{}bir} 访问以后得到的成员，是对象还是指针？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{p} 指向 \texttt{stu}，用 \texttt{-\textgreater{}} 进入对象。\texttt{bir} 定义为结构体对象，因此 \texttt{p-\textgreater{}bir.y} 合法。\texttt{stu.bir.y} 可直接通过对象访问，\texttt{stu.name} 取到姓名数组成员。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B26 · 原第 26 题}{book-B26}
+\begingroup
+\ExamPage{question}{B26-q}{B 卷 \enspace / \enspace 单选题 · 原第 26 题}{B26}{题目}{\ExamRoomy}{B26-a}{翻到解析}
+\begin{ExamContent}
+若有定义 \texttt{char s[8]=\textquotedbl{}book\textquotedbl{},*p=s;}，则不能代表字符 \texttt{k} 的表达式是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{\texttt{p+3}}
+\ExamOption{B}{\texttt{s[3]}}
+\ExamOption{C}{\texttt{p[3]}}
+\ExamOption{D}{\texttt{*(p+3)}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B26-a}{B 卷 \enspace / \enspace 单选题 · 原第 26 题}{B26}{引导式解析}{\ExamRoomy}{B26-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}哪一个表达式只改变指针的位置，没有执行取值？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{p+3} 指向第四个字符，类型仍是 \texttt{char *}。B、C 的下标运算都包含间接访问，D 显式用 \texttt{*} 取值，三项的结果均为 \texttt{\textquotesingle{}k\textquotesingle{}}。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B27 · 原第 27 题}{book-B27}
+\begingroup
+\ExamPage{question}{B27-q}{B 卷 \enspace / \enspace 单选题 · 原第 27 题}{B27}{题目}{\ExamRoomy}{B27-a}{翻到解析}
+\begin{ExamContent}
+判断字符串 \texttt{s1} 与 \texttt{s2} 是否相等，应当使用的语句是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{\texttt{if(s1==s2)}}
+\ExamOption{B}{\texttt{if(s1=s2)}}
+\ExamOption{C}{\texttt{if(s1[]==s2[])}}
+\ExamOption{D}{\texttt{if(strcmp(s1,s2)==0)}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B27-a}{B 卷 \enspace / \enspace 单选题 · 原第 27 题}{B27}{引导式解析}{\ExamRoomy}{B27-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}若字符串内容完全相同，\texttt{strcmp} 的结果是 0 还是 1？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}没有字符差异且同时到达终止符时，\texttt{strcmp} 返回 0。A 比较地址，B 使用赋值，C 缺少下标。还要保证传入的两个字符串都有结束标记。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}D。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B28 · 原第 28 题}{book-B28}
+\begingroup
+\ExamPage{question}{B28-q}{B 卷 \enspace / \enspace 单选题 · 原第 28 题}{B28}{题目}{\ExamRoomy}{B28-a}{翻到解析}
+\begin{ExamContent}
+若有定义 \texttt{char st[30]=\textquotedbl{}IloveChina\textbackslash{}0\textbackslash{}t\textbackslash{}\textbackslash{}\textquotedbl{};}，则 \texttt{st} 中所存放字符串的长度和数组 \texttt{st} 的长度分别是（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{30 和 30}
+\ExamOption{B}{13 和 30}
+\ExamOption{C}{10 和 11}
+\ExamOption{D}{10 和 30}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B28-a}{B 卷 \enspace / \enspace 单选题 · 原第 28 题}{B28}{引导式解析}{\ExamRoomy}{B28-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}分别算 \texttt{strlen(st)} 和 \texttt{sizeof st}。
+
+\ExamLead{推导}\allowbreak\hspace{.65em}第一个显式 \texttt{\textquotesingle{}\textbackslash{}0\textquotesingle{}} 出现在 \texttt{IloveChina} 刚结束的位置，前面有 10 个字符。无论后面还有什么字符，\texttt{st} 的容量由声明中的 30 决定。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}D。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B29 · 原第 29 题}{book-B29}
+\begingroup
+\ExamPage{question}{B29-q}{B 卷 \enspace / \enspace 单选题 · 原第 29 题}{B29}{题目}{\ExamRoomy}{B29-a}{翻到解析}
+\begin{ExamContent}
+有数组定义语句 \texttt{char a[20];}，则正确的输入语句为（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{\texttt{scanf(\textquotedbl{}\%s\textquotedbl{}, \&a);}}
+\ExamOption{B}{\texttt{scanf(\textquotedbl{}\%s\textquotedbl{}, a[]);}}
+\ExamOption{C}{\texttt{gets(a[20]);}}
+\ExamOption{D}{\texttt{gets(a);}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B29-a}{B 卷 \enspace / \enspace 单选题 · 原第 29 题}{B29}{引导式解析}{\ExamRoomy}{B29-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}若要传入数组首元素的地址，直接写 \texttt{a} 还是写 \texttt{\&a}？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{a} 可转换为 \texttt{char *}，\texttt{\&a} 指向整个数组。这两者即使地址相同，类型也不同。B 的空下标在函数调用中无效，C 传入的字符下标越界。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}原卷预期 D，\texttt{gets} 已从现代 C 移除。实际代码可用 \texttt{scanf(\textquotedbl{}\%19s\textquotedbl{}, a)} 或 \texttt{fgets(a, sizeof a, stdin)}。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B30 · 原第 30 题}{book-B30}
+\begingroup
+\ExamPage{question}{B30-q}{B 卷 \enspace / \enspace 单选题 · 原第 30 题}{B30}{题目}{\ExamRoomy}{B30-a}{翻到解析}
+\begin{ExamContent}
+程序中调用了库函数 \texttt{strcmp}，必须包含头文件（\allowbreak\hspace{.65em}）。
+
+\ExamOption{A}{\texttt{stdlib.h}}
+\ExamOption{B}{\texttt{math.h}}
+\ExamOption{C}{\texttt{ctype.h}}
+\ExamOption{D}{\texttt{string.h}}
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B30-a}{B 卷 \enspace / \enspace 单选题 · 原第 30 题}{B30}{引导式解析}{\ExamRoomy}{B30-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}\texttt{strcmp} 接收两个字符串，属于哪一类标准库操作？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}比较、复制、拼接、测长度等字符串操作的声明在 \texttt{\textless{}string.h\textgreater{}}。\texttt{\textless{}ctype.h\textgreater{}} 用于单字符的分类与转换，\texttt{\textless{}math.h\textgreater{}} 提供数学函数。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}D，\texttt{\#include \textless{}string.h\textgreater{}}。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[1]{程序阅读题}{book-B-2}
+\pdfbookmark[2]{B31 · 原第 31 题}{book-B31}
+\begingroup
+\ExamPage{question}{B31-q}{B 卷 \enspace / \enspace 程序阅读题 · 原第 31 题}{B31}{题目}{\ExamRegular}{B31-a}{翻到解析}
+\begin{ExamContent}
+下面程序的运行结果是（\allowbreak\hspace{.65em}）。
+
+\begin{ExamCode}
+int main()
+{
+    char *a="abcdefghijk";
+    a=a+5;
+    printf("%c", *a);
+    return 0;
+}
+\end{ExamCode}
+
+\ExamOption{A}{\texttt{e}}
+\ExamOption{B}{\texttt{f}}
+\ExamOption{C}{\texttt{efghijk}}
+\ExamOption{D}{\texttt{fghijk}}
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B31-a}{B 卷 \enspace / \enspace 程序阅读题 · 原第 31 题}{B31}{引导式解析}{\ExamRoomy}{B31-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}初始指向 \texttt{a}，移动 5 个位置后指向第几个字符？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}从下标 0 出发，到下标 5，指向字符 \texttt{f}。\texttt{*a} 取单个字符，\texttt{\%c} 只打印它。若要打印剩余字符串，应传指针 \texttt{a} 并用 \texttt{\%s}。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}B，打印 \texttt{f}。独立编译须补 \texttt{\#include \textless{}stdio.h\textgreater{}} 以声明 \texttt{printf}。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B32 · 原第 32 题}{book-B32}
+\begingroup
+\ExamPage{question}{B32-q}{B 卷 \enspace / \enspace 程序阅读题 · 原第 32 题}{B32}{题目}{\ExamRegular}{B32-a}{翻到解析}
+\begin{ExamContent}
+下面程序执行时输入 \texttt{HangZhou  China}，则输出结果是（\allowbreak\hspace{.65em}）。
+
+\begin{ExamCode}
+#include <stdio.h>
+int main()
+{
+    char c[81]; int i;
+    scanf("%s",c);
+    for(i=0;c[i]!='\0';i++)
+        if(c[i]>='a'&&c[i]<='z') c[i]-=32;
+    printf("%s",c);
+    return 0;
+}
+\end{ExamCode}
+
+\ExamOption{A}{\texttt{HANGZHOU}}
+\ExamOption{B}{\texttt{HangZhou  China}}
+\ExamOption{C}{\texttt{HangZhou}}
+\ExamOption{D}{\texttt{HANGZHOU CHINA}}
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B32-a}{B 卷 \enspace / \enspace 程序阅读题 · 原第 32 题}{B32}{引导式解析}{\ExamRoomy}{B32-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}先完全确定 \texttt{c} 读到了哪些字符，再追踪大小写转换。
+
+\ExamLead{推导}\allowbreak\hspace{.65em}\texttt{\%s} 只读一个以空白分隔的词，\texttt{c} 得到 \texttt{HangZhou}。在 ASCII 环境中，小写字母减 32 变成相应的大写字母，原有的大写 H 和 Z 保留。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}A，\texttt{HANGZHOU}。实际程序可用 \texttt{\%80s} 限制长度，大小写转换可调用 \texttt{toupper((unsigned char)c[i])}。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[1]{程序填空题}{book-B-3}
+\pdfbookmark[2]{B33 · 原第 1 段（第 33–36 空）}{book-B33}
+\begingroup
+\ExamPage{question}{B33-q}{B 卷 \enspace / \enspace 程序填空题 · 原第 1 段（第 33–36 空）}{B33}{题目}{\ExamDense}{B33-a}{翻到解析}
+\begin{ExamContent}
+输入一个 6 行、6 列的数组，将每一行的所有元素都除以该行的主对角线元素，然后以行列对齐格式输出该数组。
+\begin{ExamLeft}
+\begin{ExamCode}
+#include <stdio.h>
+int main()
+{
+    int a[6][6],t,i,j;
+    for(i=0;i<6;i++)
+        for(j=0;j<6;j++)
+            scanf("%d",____(33)____);
+    for(i=0;i<6;i++){
+        t=____(34)____;
+        for(j=0;j<6;j++)
+            a[i][j]=____(35)____;
+    }
+    for(i=0;i<6;i++){
+        for(j=0;j<6;j++)
+            printf("%3d",a[i][j]);
+        ____(36)____
+    return 0;
+}
+\end{ExamCode}
+\end{ExamLeft}
+\begin{ExamRight}
+\textbf{（33）} A. \texttt{a[i][j]}\allowbreak\hspace{.65em} B. \texttt{*a[i]+j}\allowbreak\hspace{.65em} C. \texttt{*(a+i)+j}\allowbreak\hspace{.65em} D. \texttt{\&(a[i]+j)}
+
+\textbf{（34）} A. \texttt{a[i][i]}\allowbreak\hspace{.65em} B. \texttt{a[i][j]}\allowbreak\hspace{.65em} C. \texttt{0}\allowbreak\hspace{.65em} D. \texttt{1}
+
+\textbf{（35）} A. \texttt{t/a[i][j]}\allowbreak\hspace{.65em} B. \texttt{t/a[i][i]}\allowbreak\hspace{.65em} C. \texttt{a[i][j]/t}\allowbreak\hspace{.65em} D. \texttt{a[j][i]/a[i][i]}
+
+\textbf{（36）} A. \texttt{printf(\textquotesingle{}\textbackslash{}n\textquotesingle{});}\allowbreak\hspace{.65em} B. \texttt{printf(\textquotedbl{}\textbackslash{}n\textquotedbl{});\}}\allowbreak\hspace{.65em} C. \texttt{printf(\textquotedbl{}\textbackslash{}n\textquotedbl{});}\allowbreak\hspace{.65em} D. \texttt{putchar(\textquotedbl{}\textbackslash{}n\textquotedbl{});}
+\end{ExamRight}
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B33-a}{B 卷 \enspace / \enspace 程序填空题 · 原第 1 段（第 33–36 空）}{B33}{引导式解析}{\ExamRoomy}{B33-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}每行的除数何时保存？如果先覆盖对角线上的元素，再使用它做除数，会发生什么？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}（33）\texttt{scanf} 需要地址，\texttt{*(a+i)+j} 与 \texttt{\&a[i][j]} 等价。（34）进入本行先保存 \texttt{a[i][i]}。（35）逐列用元素除以 \texttt{t}。保存后即使对角线变为 1，后续列仍除以正确的值。（36）每行末尾打印换行并合上外层 \texttt{for} 的花括号。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}33 C，34 A，35 C，36 B。
+
+\ExamLead{走一遍}\allowbreak\hspace{.65em}若首行是 \texttt{2 5 -5 8 10 12}，除数为 2，结果是 \texttt{1 2 -2 4 5 6}。原程序用整数除法，商向零截断。输入须保证对角线非零且商在 \texttt{int} 范围内。\texttt{\%3d} 是最小宽度；若数值较长，输出字段会自动变宽。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B34 · 原第 2 段（第 37–40 空）}{book-B34}
+\begingroup
+\ExamPage{question}{B34-q}{B 卷 \enspace / \enspace 程序填空题 · 原第 2 段（第 37–40 空）}{B34}{题目}{\ExamDense}{B34-a}{翻到解析}
+\begin{ExamContent}
+函数 \texttt{inver(char str[])} 的功能是使输入的一个字符串按反序存放。
+\begin{ExamLeft}
+\begin{ExamCode}
+#include <stdio.h>
+#include <string.h>
+inver(char str[])
+{
+    char t;
+    int i,j,len;
+    len = ____(37)____
+    for(i=0,____(38)____; i<j; i++,j--){
+        t = str[i];
+        ____(39)____
+        str[j] = t;
+    }
+}
+int main()
+{
+    char str[20];
+    scanf("%s",str);
+    ____(40)____
+    printf(" 转换后字符串是：%s\n ", str);
+    return 0;
+}
+\end{ExamCode}
+\end{ExamLeft}
+\begin{ExamRight}
+\textbf{（37）} A. \texttt{strlen(str);}\allowbreak\hspace{.65em} B. \texttt{strlen(str[]);}\allowbreak\hspace{.65em} C. \texttt{str(str);}\allowbreak\hspace{.65em} D. \texttt{str(str[])}
+
+\textbf{（38）} A. \texttt{j=len}\allowbreak\hspace{.65em} B. \texttt{j=len-1}\allowbreak\hspace{.65em} C. \texttt{j=len+1}\allowbreak\hspace{.65em} D. \texttt{j=0}
+
+\textbf{（39）} A. \texttt{str[j]=str[i];}\allowbreak\hspace{.65em} B. \texttt{str[i]=t;}\allowbreak\hspace{.65em} C. \texttt{str[i]=str[j];}\allowbreak\hspace{.65em} D. \texttt{t=str[j];;}
+
+\textbf{（40）} A. \texttt{inver(str[0]);}\allowbreak\hspace{.65em} B. \texttt{inver(*st);}\allowbreak\hspace{.65em} C. \texttt{inver(str[i])}\allowbreak\hspace{.65em} D. \texttt{inver(str);}
+\end{ExamRight}
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B34-a}{B 卷 \enspace / \enspace 程序填空题 · 原第 2 段（第 37–40 空）}{B34}{引导式解析}{\ExamRoomy}{B34-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}从两端交换时，右端应该指向最后一个有效字符，还是字符串终止符？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}（37）\texttt{strlen(str)} 统计终止符前的字符。（38）最后一个字符下标为 \texttt{len-1}。（39）临时变量已经存了左侧值，把右侧值填到左侧，再用 \texttt{t} 填右侧。（40）传入 \texttt{str} 可直接修改原数组。当 \texttt{i\textgreater{}=j} 时所有需要的交换都完成。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}37 A，38 B，39 C，40 D。现代 C 中函数定义应写为 \texttt{void inver(char str[])}。\texttt{scanf(\textquotedbl{}\%19s\textquotedbl{},str)} 可为终止符留一个位置。
+
+\ExamLead{走一遍}\allowbreak\hspace{.65em}\texttt{abcd} 先交换首尾得到 \texttt{dbca}，再交换中间两项得到 \texttt{dcba}，终止符位置保持不变。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B35 · 原第 3 段（第 41–43 空）}{book-B35}
+\begingroup
+\ExamPage{question}{B35-q}{B 卷 \enspace / \enspace 程序填空题 · 原第 3 段（第 41–43 空）}{B35}{题目}{\ExamDense}{B35-a}{翻到解析}
+\begin{ExamContent}
+输入一个正实数 \texttt{x} 和正整数 \texttt{n}，求下列算式的值。
+
+\[
+x-\frac{x^2}{2!}+\frac{x^3}{3!}-\frac{x^4}{4!}+\cdots+\frac{(-1)^{n-1}x^n}{n!}
+\]
+
+函数 \texttt{fact(n)} 计算 \texttt{n} 的阶乘，\texttt{mypow(x,n)} 计算 \texttt{x} 的 \texttt{n} 次幂（即 $x^n$）。
+\begin{ExamLeft}
+\begin{ExamCode}
+#include <stdio.h>
+double fact(int n)
+{
+    ____(41)____;
+    for(;n>=1;n--) t*=n;
+    return t;
+}
+double mypow(double x,int n)
+{
+    double y=1; int i;
+    for(i=1;i<=n;i++)
+        ____(42)____;
+    return y;
+}
+int main()
+{
+    double s=0,x; int i,n,flag=1;
+    scanf("%lf%d",&x,&n);
+    for(i=1;i<=n;i++) {
+        s+=____(43)____;
+        flag=-flag;
+    }
+    printf("sum=%f\n",s);
+    return 0;
+}
+\end{ExamCode}
+\end{ExamLeft}
+\begin{ExamRight}
+\textbf{（41）} A. \texttt{double t=1}\allowbreak\hspace{.65em} B. \texttt{double t=0}\allowbreak\hspace{.65em} C. \texttt{double t}\allowbreak\hspace{.65em} D. 空
+
+\textbf{（42）} A. \texttt{x*=x}\allowbreak\hspace{.65em} B. \texttt{y*=x}\allowbreak\hspace{.65em} C. \texttt{y=y*n}\allowbreak\hspace{.65em} D. \texttt{x=x*i}
+
+\textbf{（43）} A. \texttt{-flag*mypow(x,n)/fact(n)}\allowbreak\hspace{.65em} B. \texttt{flag*mypow(x,n)/fact(n)}\newline
+C. \texttt{-flag*mypow(x,i)/fact(i)}\allowbreak\hspace{.65em} D. \texttt{flag*mypow(x,i)/fact(i)}
+\end{ExamRight}
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B35-a}{B 卷 \enspace / \enspace 程序填空题 · 原第 3 段（第 41–43 空）}{B35}{引导式解析}{\ExamRoomy}{B35-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}首项是正还是负？从第一项到第三项，幂的指数用 \texttt{n} 还是 \texttt{i}？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}（41）阶乘的乘法初值为 1。（42）从 \texttt{y=1} 开始连乘 \texttt{x} 共 \texttt{n} 次，得到 $x^n$。（43）第 \texttt{i} 项使用 $x^i/i!$。\texttt{flag} 初始为 1，累加后翻转，刚好控制正、负、正的符号序列。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}41 A，42 B，43 D。
+
+\ExamLead{走一遍}\allowbreak\hspace{.65em}\texttt{x=2, n=3} 时三项为 $2$、$-4/2$、$8/6$，输出 \texttt{sum=1.333333}。题中按项重算幂和阶乘。若要减少重复计算，可以用上一项乘 \texttt{-x/i} 生成第 \texttt{i} 项。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[1]{编程题}{book-B-4}
+\pdfbookmark[2]{B36 · 原第 1 题}{book-B36}
+\begingroup
+\ExamPage{question}{B36-q}{B 卷 \enspace / \enspace 编程题 · 原第 1 题}{B36}{题目}{\ExamRoomy}{B36-a}{翻到解析}
+\begin{ExamContent}
+有 \texttt{n}（\texttt{n\ensuremath{\leq}100}）个数，放在一维数组中，统计负数、零和正数的个数。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B36-a}{B 卷 \enspace / \enspace 编程题 · 原第 1 题}{B36}{引导式解析}{\ExamCompact}{B36-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}三类互斥，怎样确保一个数只计入一次？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}先检查 \texttt{n} 落在 0 到 100 之间，并将所有数据读入数组。依次取每个元素，先判断小于 0，再判断大于 0，其余为 0。三类计数相加应该等于 \texttt{n}。题干只说“数”，此处用 \texttt{double} 支持小数；参考答案的 \texttt{int} 写法适用于整数输入。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}按负数、零、正数的顺序输出三个计数。
+
+\begin{ExamCode}
+#include <math.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int n, negative = 0, zero = 0, positive = 0;
+    double a[100];
+    if (scanf("%d", &n) != 1 || n < 0 || n > 100) return 1;
+    for (int i = 0; i < n; ++i)
+        if (scanf("%lf", &a[i]) != 1 || !isfinite(a[i])) return 1;
+    for (int i = 0; i < n; ++i) {
+        if (a[i] < 0) ++negative;
+        else if (a[i] > 0) ++positive;
+        else ++zero;
+    }
+    printf("%d %d %d\n", negative, zero, positive);
+    return 0;
+}
+\end{ExamCode}
+
+\ExamLead{自检}\allowbreak\hspace{.65em}输入 \texttt{6 -2 0 3 0 -1.5 5}，输出 \texttt{2 2 2}。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B37 · 原第 2 题}{book-B37}
+\begingroup
+\ExamPage{question}{B37-q}{B 卷 \enspace / \enspace 编程题 · 原第 2 题}{B37}{题目}{\ExamRoomy}{B37-a}{翻到解析}
+\begin{ExamContent}
+输入一个字符串，统计里面非数字字符的个数。如输入为 \texttt{HelloC2025！}，输出“非数字字符个数为: 7”。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B37-a}{B 卷 \enspace / \enspace 编程题 · 原第 2 题}{B37}{引导式解析}{\ExamCompact}{B37-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}样例有六个英文字母和一个全角叹号。如何让全角叹号只计一次？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}按字符读取，遇 \texttt{\textquotesingle{}0\textquotesingle{}} 至 \texttt{\textquotesingle{}9\textquotesingle{}} 就跳过，其余计一次。UTF-8 中全角 \texttt{！} 占三个字节，参考答案逐字节遍历会计成三个。用 \texttt{fgetwc} 按当前字符编码读取宽字符，可将全角叹号计为一个。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}程序在支持 UTF-8 的字符环境中得到样例的 7，行尾换行不计入内容。
+
+\begin{ExamCode}
+#include <locale.h>
+#include <stdio.h>
+#include <wchar.h>
+
+int main(void)
+{
+    if (!setlocale(LC_CTYPE, "")) return 1;
+    size_t count = 0;
+    wint_t ch;
+    while ((ch = fgetwc(stdin)) != WEOF && ch != L'\n' && ch != L'\r')
+        if (ch < L'0' || ch > L'9') ++count;
+    if (ferror(stdin)) return 1;
+    printf("非数字字符个数为: %zu\n", count);
+    return 0;
+}
+\end{ExamCode}
+
+\ExamLead{自检}\allowbreak\hspace{.65em}\texttt{HelloC2025！} 得 7，\texttt{2025} 得 0，\texttt{a 1} 得 2（空格也计数）。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\pdfbookmark[2]{B38 · 原第 3 题}{book-B38}
+\begingroup
+\ExamPage{question}{B38-q}{B 卷 \enspace / \enspace 编程题 · 原第 3 题}{B38}{题目}{\ExamRoomy}{B38-a}{翻到解析}
+\begin{ExamContent}
+定义一个函数 \texttt{double getArea(double a, double b, double c)}，根据三角形的三条边长计算三角形面积，并在 \texttt{main} 函数中调用。
+\end{ExamContent}
+\ExamFooter{\ExamGrid}
+\endgroup
+\clearpage
+\begingroup
+\ExamPage{solution}{B38-a}{B 卷 \enspace / \enspace 编程题 · 原第 3 题}{B38}{引导式解析}{\ExamCompact}{B38-q}{返回题目}
+\begin{ExamContent}
+\ExamLead{先想}\allowbreak\hspace{.65em}只有三条边时，怎样计算面积？计算平方根前需要检查什么？
+
+\ExamLead{推导}\allowbreak\hspace{.65em}三边须为正，任意两边之和要大于第三边。令半周长 $s=(a+b+c)/2$，用海伦公式 $S=\sqrt{s(s-a)(s-b)(s-c)}$ 求面积。无效输入由 \texttt{getArea} 返回 0，\texttt{main} 决定怎样报告结果。
+
+\ExamLead{结论}\allowbreak\hspace{.65em}在 \texttt{main} 读三个 \texttt{double}，调用 \texttt{getArea}，再输出面积。
+
+\begin{ExamCode}
+#include <math.h>
+#include <stdio.h>
+
+double getArea(double a, double b, double c)
+{
+    if (!(a > 0 && b > 0 && c > 0 &&
+          a+b > c && a+c > b && b+c > a))
+        return 0;
+    double s = (a+b+c) / 2.0;
+    return sqrt(s * (s-a) * (s-b) * (s-c));
+}
+int main(void)
+{
+    double a, b, c;
+    if (scanf("%lf%lf%lf", &a, &b, &c) != 3) return 1;
+    double area = getArea(a, b, c);
+    if (area > 0) printf("%.2f\n", area);
+    else puts("这三条边不能构成三角形");
+    return 0;
+}
+\end{ExamCode}
+
+\ExamLead{自检}\allowbreak\hspace{.65em}\texttt{3 4 5} 的半周长为 6，面积为 6.00。\texttt{1 2 3} 是退化情形，应报三边不能构成三角形。
+\end{ExamContent}
+\ExamFooter{}
+\endgroup
+\clearpage
+\end{document}
