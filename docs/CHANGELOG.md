@@ -124,6 +124,6 @@
   - `C/2024/2024级C语言A-B卷合订-iPad-4x3.pdf`
   - `.gitignore`、`memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`
 
-- **Git 提交**　待提交。
+- **Git 提交**　`4730933 docs(c): merge 2024 exams with guided solutions`
 
 ---
